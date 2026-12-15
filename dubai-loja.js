@@ -103,3 +103,33 @@
   var r;
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
 })();
+// GRADE VOGUE - margem igual e segunda imagem mesmo tamanho (15/12/2026)
+(function(){
+  function fix(){
+    if(window.innerWidth < 768) return;
+    document.querySelectorAll('.js-item-product .item-name').forEach(function(el){
+      el.style.setProperty('transform','none','important');
+      el.style.setProperty('margin-left','8px','important');
+    });
+    document.querySelectorAll('.js-item-product .item-price-container').forEach(function(el){
+      el.style.setProperty('transform','none','important');
+      el.style.setProperty('margin-right','8px','important');
+    });
+    document.querySelectorAll('.js-item-product .item-image img').forEach(function(img, i, all){
+      img.style.setProperty('box-sizing','border-box','important');
+      img.style.setProperty('object-fit','contain','important');
+      img.style.setProperty('transform','none','important');
+      img.style.setProperty('transition','none','important');
+    });
+    document.querySelectorAll('.js-item-product .item-image').forEach(function(box){
+      var imgs = box.querySelectorAll('img');
+      imgs.forEach(function(img, idx){
+        img.style.setProperty('padding', idx === 0 ? '10%' : '16%', 'important');
+      });
+    });
+  }
+  fix();
+  [350,850,1600,3100,5100].forEach(function(t){ setTimeout(fix,t); });
+  var r;
+  window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
+})();
