@@ -99,3 +99,8 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
   html body .js-item-product.js-item-product.js-item-product .item-description{position:relative!important;padding:10px 24px 34px 10px!important;min-height:0!important}
   html body .js-item-product.js-item-product.js-item-product .item-colors{position:absolute!important;left:10px!important;top:36px!important;margin:0!important;height:22px!important}
 }
+/* ===== GRADE VOGUE - MARGENS (14/12/2026) ===== */
+@media (min-width:768px){
+  html body .js-item-product.js-item-product.js-item-product .item-description{padding:10px 10px 34px 4px!important}
+  html body .js-item-product.js-item-product.js-item-product .item-colors{left:4px!important}
+}
