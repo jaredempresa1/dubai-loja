@@ -36,3 +36,25 @@ html body .js-item-product [data-fav-id] svg{width:16px!important;height:16px!im
   html body .js-item-product .item-description{padding:8px 2px 0!important}
 }
 
+/* ===== GRADE VOGUE - CORRECAO (14/12/2026) ===== */
+html body .js-item-product.js-item-product.js-item-product{background:#fff!important}
+html body .js-item-product.js-item-product.js-item-product .item-image,
+html body .js-item-product.js-item-product.js-item-product [class*=item-image],
+html body .js-item-product.js-item-product.js-item-product .js-item-image-padding{background:#f2f2f2!important;background-color:#f2f2f2!important}
+html body .js-item-product.js-item-product.js-item-product .js-item-image-padding{padding-bottom:100%!important}
+html body .js-item-product.js-item-product.js-item-product .js-item-image-padding img{padding:10%!important;box-sizing:border-box!important;mix-blend-mode:multiply!important}
+html body .js-item-product.js-item-product.js-item-product .item-description{background:#fff!important;padding:10px 2px 0!important;text-align:left!important}
+html body .js-item-product.js-item-product.js-item-product a.item-link{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;column-gap:10px!important}
+html body .js-item-product.js-item-product.js-item-product .item-name{order:1!important;flex:1 1 auto!important;margin:0!important;padding:0!important;min-height:0!important;font-size:13px!important;font-weight:500!important;color:#111!important;text-align:left!important}
+html body .js-item-product.js-item-product.js-item-product .item-price-container{order:2!important;flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:6px!important;margin:0!important;min-height:0!important}
+html body .js-item-product.js-item-product.js-item-product .item-price{font-size:13px!important;font-weight:600!important;color:#111!important}
+html body .js-item-product.js-item-product.js-item-product .price-compare{font-size:12px!important;color:#8a8a8a!important;text-decoration:line-through!important}
+html body .js-item-product.js-item-product.js-item-product .parcela-sg{order:3!important;flex:1 1 100%!important;margin:4px 0 0!important}
+html body .js-item-product.js-item-product.js-item-product .item-colors{order:4!important;flex:1 1 100%!important;justify-content:flex-start!important;margin:8px 0 0!important}
+html body .js-item-product.js-item-product.js-item-product .item-actions{order:5!important;flex:1 1 100%!important}
+@media (max-width:767px){
+  html body .js-item-product.js-item-product.js-item-product .item-name{font-size:12.5px!important;margin:0!important}
+  html body .js-item-product.js-item-product.js-item-product .item-price{font-size:12px!important}
+  html body .js-item-product.js-item-product.js-item-product .price-compare{font-size:11px!important}
+}
+
