@@ -114,9 +114,19 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
 }
 /* ===== GRADE VOGUE - HOVER MESMO TAMANHO (15/12/2026) ===== */
 @media (min-width: 768px){
-  html body .js-item-product.js-item-product.js-item-product img.item-image-secondary{
-    transform:translateX(-50%) scale(0.68) !important;
-    transition:none !important;
+  html body .js-item-product.js-item-product.js-item-product .sg-hover-img{
+    top:10% !important;
+    left:10% !important;
+    right:10% !important;
+    bottom:10% !important;
+    width:auto !important;
+    height:auto !important;
+    transform:none !important;
+    transition:opacity .25s ease !important;
+    background-size:contain !important;
+  }
+  html body .js-item-product.js-item-product.js-item-product:hover .sg-hover-img{
+    transform:none !important;
   }
   html body .js-item-product.js-item-product.js-item-product .item-description{
     padding-right:0 !important;
