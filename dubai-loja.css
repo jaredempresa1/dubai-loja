@@ -58,3 +58,24 @@ html body .js-item-product.js-item-product.js-item-product .item-actions{order:5
   html body .js-item-product.js-item-product.js-item-product .price-compare{font-size:11px!important}
 }
 
+/* ===== GRADE VOGUE - AJUSTES (14/12/2026) ===== */
+@media (min-width:768px){
+  html body .js-item-product.js-item-product.js-item-product .item-description{padding:10px 0 0!important}
+  html body .js-item-product.js-item-product.js-item-product .item-name{margin-left:0!important;padding-left:0!important}
+}
+html body .js-item-product.js-item-product.js-item-product:hover .item-image,
+html body .js-item-product.js-item-product.js-item-product:hover .js-item-image-padding,
+html body .js-item-product.js-item-product.js-item-product .sg-hover-img{background-color:#f2f2f2!important;mix-blend-mode:multiply!important}
+@media (max-width:767px){
+  html body .js-item-product.js-item-product.js-item-product .item-image,
+  html body .js-item-product.js-item-product.js-item-product [class*=item-image],
+  html body .js-item-product.js-item-product.js-item-product .js-item-image-padding,
+  html body .js-item-product.js-item-product.js-item-product .sg-swipe{background:#f2f2f2!important;background-color:#f2f2f2!important}
+  html body .js-item-product.js-item-product.js-item-product .sg-swipe img{mix-blend-mode:multiply!important;padding:8%!important;box-sizing:border-box!important}
+  html body .js-item-product.js-item-product.js-item-product .item-description{padding:0!important}
+  html body .js-item-product.js-item-product.js-item-product a.item-link{display:block!important}
+  html body .js-item-product.js-item-product.js-item-product .item-name{margin:12px 12px 0!important;padding:0!important;font-size:13px!important;text-align:left!important}
+  html body .js-item-product.js-item-product.js-item-product .item-price-container{margin:4px 12px 0!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:baseline!important;gap:6px!important}
+  html body .js-item-product.js-item-product.js-item-product .parcela-sg{margin:4px 12px 0!important}
+  html body .js-item-product.js-item-product.js-item-product .item-colors{margin:8px 12px 0!important;justify-content:flex-start!important}
+}
