@@ -84,23 +84,3 @@
   var r;
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
 })();
-// GRADE VOGUE - nome rente a margem esquerda do quadrado
-(function(){
-  function fix(){
-    if(window.innerWidth < 768) return;
-    document.querySelectorAll('.js-item-product').forEach(function(card){
-      var tile = card.querySelector('.js-item-image-padding');
-      var name = card.querySelector('.item-name');
-      if(!tile || !name) return;
-      name.style.setProperty('transform','none','important');
-      var diff = name.getBoundingClientRect().left - tile.getBoundingClientRect().left;
-      if(diff > 1){
-        name.style.setProperty('transform','translateX(' + (-Math.round(diff)) + 'px)','important');
-      }
-    });
-  }
-  fix();
-  [300,800,1500,3000].forEach(function(t){ setTimeout(fix,t); });
-  var r;
-  window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
-})();
