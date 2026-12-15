@@ -1,2 +1,37 @@
 // codigo novo da loja
 !function(){var e=location.pathname;if(!/^\/(cart|carrinho|checkout|account)/.test(e)){try{if("ok"===localStorage.getItem("sg_news")||sessionStorage.getItem("sg_news_x"))return}catch(e){}setTimeout(function(){if(!document.getElementById("sg-pop")){var e=document.querySelector("#lv .lvbig"),t=e&&(e.currentSrc||e.src)||"",o=document.createElement("div");if(o.id="sg-pop",o.setAttribute("role","dialog"),o.setAttribute("aria-modal","true"),o.innerHTML='<div class="sgp-box"><div class="sgp-img"></div><div class="sgp-form"><button type="button" class="sgp-x" aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div class="sgp-t">Cadastre-se em nossa newsletter</div><label for="sgp-e">E-MAIL*</label><input id="sgp-e" type="email" placeholder="E-mail" autocomplete="email"><p>Ao clicar em “Cadastrar”, você declara que concorda que os seus dados pessoais sejam tratados para se cadastrar na newsletter da Dubai.</p><button type="button" class="sgp-ok">Cadastrar</button><div class="sgp-msg" aria-live="polite"></div></div></div>',t){var a=new Image;a.src=t,a.alt="Dubai",o.querySelector(".sgp-img").appendChild(a)}document.body.appendChild(o);var s=o.querySelector("input"),n=o.querySelector(".sgp-msg");o.querySelector(".sgp-x").addEventListener("click",r),o.querySelector(".sgp-ok").addEventListener("click",c),s.addEventListener("keydown",function(e){"Enter"===e.key&&(e.preventDefault(),c())}),o.addEventListener("click",function(e){e.target===o&&r()}),document.addEventListener("keydown",i,!0),setTimeout(function(){s.focus()},300)}function r(){try{sessionStorage.setItem("sg_news_x","1")}catch(e){}document.removeEventListener("keydown",i,!0),o.parentNode&&o.parentNode.removeChild(o)}function i(e){"Escape"===e.key&&r()}function c(){var e=s.value.trim();if(/^\S+@\S+\.\S+$/.test(e)){var t=document.querySelector('[class*="newsletter"] input[type="email"],form[action*="newsletter"] input[type="email"],footer input[type="email"]');if(t){Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(t,e),t.dispatchEvent(new Event("input",{bubbles:!0})),t.dispatchEvent(new Event("change",{bubbles:!0}));var o=t.closest("form"),a=o&&o.querySelector('[type="submit"],button');try{localStorage.setItem("sg_news","ok")}catch(e){}n.textContent="Obrigado! Seu e-mail foi cadastrado.",a?a.click():o&&(o.requestSubmit?o.requestSubmit():o.submit()),setTimeout(r,2200)}else n.textContent="Não foi possível enviar agora. Tente pelo rodapé do site."}else n.textContent="Digite um e-mail válido."}},4e3)}}();
+// GRADE VOGUE - coracao pequeno no canto superior direito do quadrado cinza
+(function(){
+  function fix(){
+    document.querySelectorAll('.js-item-product [data-fav-id]').forEach(function(h){
+      var card = h.closest('.js-item-product');
+      if(!card) return;
+      var tile = card.querySelector('.js-item-image-padding');
+      if(tile && h.parentNode !== tile){
+        tile.style.setProperty('position','relative','important');
+        tile.appendChild(h);
+      }
+      h.style.setProperty('display','flex','important');
+      h.style.setProperty('position','absolute','important');
+      h.style.setProperty('top','8px','important');
+      h.style.setProperty('right','8px','important');
+      h.style.setProperty('bottom','auto','important');
+      h.style.setProperty('left','auto','important');
+      h.style.setProperty('width','24px','important');
+      h.style.setProperty('height','24px','important');
+      h.style.setProperty('padding','0','important');
+      h.style.setProperty('background','transparent','important');
+      h.style.setProperty('border','0','important');
+      h.style.setProperty('z-index','6','important');
+      var svg = h.querySelector('svg');
+      if(svg){
+        svg.style.setProperty('width','16px','important');
+        svg.style.setProperty('height','16px','important');
+      }
+    });
+  }
+  fix();
+  [300,800,1500,3000,5000].forEach(function(t){ setTimeout(fix,t); });
+  var r;
+  window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,250); });
+})();
