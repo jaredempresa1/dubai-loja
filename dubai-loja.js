@@ -133,39 +133,3 @@
   var r;
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
 })();
-// GRADE VOGUE - hover mesmo tamanho vigiado (15/12/2026)
-(function(){
-  function fixImg(img, idx){
-    img.style.setProperty('box-sizing','border-box','important');
-    img.style.setProperty('object-fit','contain','important');
-    img.style.setProperty('transition','none','important');
-    img.style.setProperty('padding', idx === 0 ? '10%' : '16%', 'important');
-    img.style.setProperty('transform', idx === 0 ? 'none' : 'scale(0.82)', 'important');
-  }
-  function fix(){
-    if(window.innerWidth < 768) return;
-    document.querySelectorAll('.js-item-product .item-image').forEach(function(box){
-      box.querySelectorAll('img').forEach(fixImg);
-    });
-  }
-  fix();
-  [350,850,1600,3100,5100].forEach(function(t){ setTimeout(fix,t); });
-  new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','src']});
-  document.addEventListener('mouseover',function(){ setTimeout(fix,30); setTimeout(fix,200); },true);
-})();
-// GRADE VOGUE - imagem secundaria mesmo tamanho (15/12/2026)
-(function(){
-  function fix(){
-    if(window.innerWidth < 768) return;
-    document.querySelectorAll('.js-item-product img.item-image-secondary').forEach(function(img){
-      img.style.setProperty('box-sizing','border-box','important');
-      img.style.setProperty('object-fit','contain','important');
-      img.style.setProperty('transition','none','important');
-      img.style.setProperty('padding','16%','important');
-      img.style.setProperty('transform','translate(-50%,-50%) scale(0.85)','important');
-    });
-  }
-  fix();
-  [350,850,1600,3100,5100].forEach(function(t){ setTimeout(fix,t); });
-  document.addEventListener('mouseover',function(){ setTimeout(fix,30); },true);
-})();
