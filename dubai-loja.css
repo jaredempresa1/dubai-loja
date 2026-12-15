@@ -112,21 +112,28 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
   html body .js-item-product.js-item-product.js-item-product .item-price{line-height:1.2!important}
   html body .js-item-product.js-item-product.js-item-product .item-colors{left:12px!important}
 }
-/* ===== GRADE VOGUE - HOVER MESMO TAMANHO (15/12/2026) ===== */
-@media (min-width: 768px){
-  html body .js-item-product.js-item-product.js-item-product .sg-hover-img{
-    top:10% !important;
-    left:10% !important;
-    right:10% !important;
-    bottom:10% !important;
-    width:auto !important;
-    height:auto !important;
+/* ===== GRADE VOGUE - HOVER MESMO TAMANHO v2 (15/12/2026) ===== */
+@media (min-width:768px){
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-hover-img{
+    position:absolute !important;
+    top:0 !important;
+    left:0 !important;
+    right:auto !important;
+    bottom:auto !important;
+    width:100% !important;
+    height:100% !important;
+    margin:0 !important;
+    padding:10% !important;
+    box-sizing:border-box !important;
     transform:none !important;
     transition:opacity .25s ease !important;
+    background-color:transparent !important;
+    background-repeat:no-repeat !important;
+    background-position:center center !important;
     background-size:contain !important;
-  }
-  html body .js-item-product.js-item-product.js-item-product:hover .sg-hover-img{
-    transform:none !important;
+    background-origin:content-box !important;
+    background-clip:content-box !important;
+    mix-blend-mode:multiply !important;
   }
   html body .js-item-product.js-item-product.js-item-product .item-description{
     padding-right:0 !important;
