@@ -87,3 +87,10 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
   html body .js-item-product.js-item-product.js-item-product .item-name{margin:0!important;padding:0!important;text-align:left!important}
   html body .js-item-product.js-item-product.js-item-product .item-price-container{margin-right:0!important;padding-right:0!important}
 }
+/* ===== GRADE VOGUE - HARMONIA E FONTE (14/12/2026) ===== */
+@media (min-width:768px){
+  html body .js-item-product.js-item-product.js-item-product .item-description{padding:10px 16px 0 8px!important;min-height:66px!important}
+  html body .js-item-product.js-item-product.js-item-product .item-name{font-family:Helvetica,Arial,sans-serif!important;font-weight:600!important;letter-spacing:.2px!important}
+  html body .js-item-product.js-item-product.js-item-product .item-price{font-weight:700!important}
+  html body .js-item-product.js-item-product.js-item-product .item-colors{height:22px!important;margin-top:8px!important;align-items:center!important}
+}
