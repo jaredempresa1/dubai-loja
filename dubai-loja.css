@@ -104,3 +104,11 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
   html body .js-item-product.js-item-product.js-item-product .item-description{padding:10px 10px 34px 4px!important}
   html body .js-item-product.js-item-product.js-item-product .item-colors{left:4px!important}
 }
+/* ===== GRADE VOGUE - MARGENS E LINHA DO PRECO (14/12/2026) ===== */
+@media (min-width:768px){
+  html body .js-item-product.js-item-product.js-item-product .item-description{padding:10px 30px 34px 12px!important}
+  html body .js-item-product.js-item-product.js-item-product a.item-link{align-items:center!important}
+  html body .js-item-product.js-item-product.js-item-product .item-name,
+  html body .js-item-product.js-item-product.js-item-product .item-price{line-height:1.2!important}
+  html body .js-item-product.js-item-product.js-item-product .item-colors{left:12px!important}
+}
