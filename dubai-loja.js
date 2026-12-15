@@ -67,3 +67,20 @@
   var r;
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
 })();
+// GRADE VOGUE - nome alinhado com a margem do quadrado
+(function(){
+  function fix(){
+    if(window.innerWidth < 768) return;
+    document.querySelectorAll('.js-item-product .item-description, .js-item-product a.item-link, .js-item-product .item-name').forEach(function(el){
+      el.style.setProperty('margin-left','0','important');
+      el.style.setProperty('padding-left','0','important');
+    });
+    document.querySelectorAll('.js-item-product .item-name').forEach(function(el){
+      el.style.setProperty('text-align','left','important');
+    });
+  }
+  fix();
+  [300,800,1500,3000].forEach(function(t){ setTimeout(fix,t); });
+  var r;
+  window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
+})();
