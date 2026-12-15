@@ -35,3 +35,35 @@
   var r;
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,250); });
 })();
+// GRADE VOGUE - coracao no topo do quadrado (v2, vence o reposicionamento antigo)
+(function(){
+  function enforce(h){
+    var want = {display:'flex',position:'absolute',top:'8px',right:'8px',bottom:'auto',left:'auto',width:'24px',height:'24px',padding:'0',background:'transparent',border:'0','z-index':'6'};
+    for(var k in want){
+      if(h.style.getPropertyValue(k) !== want[k] || h.style.getPropertyPriority(k) !== 'important'){
+        h.style.setProperty(k, want[k], 'important');
+      }
+    }
+    var svg = h.querySelector('svg');
+    if(svg){
+      svg.style.setProperty('width','16px','important');
+      svg.style.setProperty('height','16px','important');
+    }
+  }
+  function fix(){
+    document.querySelectorAll('.js-item-product [data-fav-id]').forEach(function(h){
+      var card = h.closest('.js-item-product');
+      if(card) card.style.setProperty('position','relative','important');
+      enforce(h);
+      if(!h.__sgHeartWatch){
+        h.__sgHeartWatch = true;
+        new MutationObserver(function(){ enforce(h); })
+          .observe(h, {attributes:true, attributeFilter:['style']});
+      }
+    });
+  }
+  fix();
+  [300,800,1500,3000,5000,8000].forEach(function(t){ setTimeout(fix,t); });
+  var r;
+  window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
+})();
