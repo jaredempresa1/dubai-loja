@@ -133,14 +133,3 @@
   var r;
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
 })();
-/* ===== GRADE VOGUE - HOVER MESMO TAMANHO (15/12/2026) ===== */
-@media (min-width: 768px){
-  .js-item-product img.item-image-secondary{
-    width:68% !important;
-    max-width:68% !important;
-    height:auto !important;
-    padding:0 !important;
-    object-fit:contain !important;
-    transition:none !important;
-  }
-}
