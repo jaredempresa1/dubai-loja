@@ -84,3 +84,22 @@
   var r;
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
 })();
+// GRADE VOGUE - respiro nome e preco igual a referencia (desktop)
+(function(){
+  function fix(){
+    if(window.innerWidth < 768) return;
+    document.querySelectorAll('.js-item-product .item-name').forEach(function(el){
+      el.style.setProperty('transform','translateX(8px)','important');
+    });
+    document.querySelectorAll('.js-item-product .item-price-container').forEach(function(el){
+      el.style.setProperty('transform','translateX(-12px)','important');
+    });
+    document.querySelectorAll('.js-item-product .item-colors').forEach(function(el){
+      el.style.setProperty('left','8px','important');
+    });
+  }
+  fix();
+  [350,850,1600,3100,5100].forEach(function(t){ setTimeout(fix,t); });
+  var r;
+  window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
+})();
