@@ -79,3 +79,11 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
   html body .js-item-product.js-item-product.js-item-product .parcela-sg{margin:4px 12px 0!important}
   html body .js-item-product.js-item-product.js-item-product .item-colors{margin:8px 12px 0!important;justify-content:flex-start!important}
 }
+/* ===== GRADE VOGUE - NOME ALINHADO (14/12/2026) ===== */
+@media (min-width:768px){
+  html body .js-item-product.js-item-product.js-item-product .item-description,
+  html body .js-item-product.js-item-product.js-item-product a.item-link{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  html body .js-item-product.js-item-product.js-item-product a.item-link .js-nubesdk-slot{display:none!important}
+  html body .js-item-product.js-item-product.js-item-product .item-name{margin:0!important;padding:0!important;text-align:left!important}
+  html body .js-item-product.js-item-product.js-item-product .item-price-container{margin-right:0!important;padding-right:0!important}
+}
