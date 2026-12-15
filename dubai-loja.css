@@ -112,22 +112,3 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
   html body .js-item-product.js-item-product.js-item-product .item-price{line-height:1.2!important}
   html body .js-item-product.js-item-product.js-item-product .item-colors{left:12px!important}
 }
-/* ===== GRADE VOGUE - PRECO MARGEM IGUAL E HOVER SEM ZOOM (15/12/2026) ===== */
-@media (min-width:768px){
-  html body .js-item-product.js-item-product.js-item-product .item-description{padding:10px 8px 34px 12px!important}
-  html body .js-item-product.js-item-product.js-item-product .js-item-image-padding img,
-  html body .js-item-product.js-item-product.js-item-product .sg-hover-img{
-    padding:10%!important;box-sizing:border-box!important;object-fit:contain!important;
-    transform:none!important;transition:none!important;animation:none!important}
-  html body .js-item-product.js-item-product.js-item-product:hover .js-item-image-padding img,
-  html body .js-item-product.js-item-product.js-item-product:hover .sg-hover-img{
-    transform:none!important;transition:none!important;animation:none!important}
-}
-/* ===== GRADE VOGUE - SEGUNDA IMAGEM MESMO TAMANHO (15/12/2026) ===== */
-@media (min-width:768px){
-  html body .js-item-product.js-item-product.js-item-product .js-item-image-padding img+img,
-  html body .js-item-product.js-item-product.js-item-product .item-image img+img,
-  html body .js-item-product.js-item-product.js-item-product .sg-hover-img{
-    padding:13%!important;box-sizing:border-box!important;object-fit:contain!important;
-    transform:none!important;transition:none!important;animation:none!important}
-}
