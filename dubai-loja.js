@@ -337,3 +337,60 @@
     showGift();
   }
 })();
+
+// LINKS INTERNOS NO SUBDOMINIO (temporario, plano gratis) (16/12/2026)
+// So age quando o site NAO esta no dominio proprio. Com o dominio de volta, nao faz nada.
+(function(){
+  var DOM=/^(www\.)?oticaliderbrasil\.com\.br$/i;
+  if(DOM.test(location.hostname)) return;
+  var ORIGEM=location.origin;
+
+  function trocar(u){
+    if(!u) return u;
+    try{
+      var a=new URL(u,location.href);
+      if(DOM.test(a.hostname)) return ORIGEM+a.pathname+a.search+a.hash;
+    }catch(e){}
+    return u;
+  }
+
+  function corrigir(){
+    var i,el,v,n;
+    var links=document.querySelectorAll('a[href*="oticaliderbrasil.com.br"]');
+    for(i=0;i<links.length;i++){
+      el=links[i];v=el.getAttribute('href');n=trocar(v);
+      if(n!==v) el.setAttribute('href',n);
+    }
+    var forms=document.querySelectorAll('form[action*="oticaliderbrasil.com.br"]');
+    for(i=0;i<forms.length;i++){
+      el=forms[i];v=el.getAttribute('action');n=trocar(v);
+      if(n!==v) el.setAttribute('action',n);
+    }
+  }
+
+  var t=null;
+  function agendar(){
+    if(t) return;
+    t=setTimeout(function(){t=null;corrigir()},120);
+  }
+
+  corrigir();
+  [500,1500,3500].forEach(function(ms){setTimeout(corrigir,ms)});
+
+  try{
+    new MutationObserver(agendar).observe(document.documentElement,{
+      childList:true,subtree:true,attributes:true,attributeFilter:['href','action']
+    });
+  }catch(e){}
+
+  // garantia: corrige o link no instante do clique, antes de navegar
+  function aoClicar(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a) return;
+    var v=a.getAttribute('href'),n=trocar(v);
+    if(n!==v) a.setAttribute('href',n);
+  }
+  document.addEventListener('mousedown',aoClicar,true);
+  document.addEventListener('touchstart',aoClicar,true);
+  document.addEventListener('click',aoClicar,true);
+})();
