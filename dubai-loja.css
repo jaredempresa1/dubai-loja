@@ -157,3 +157,48 @@ html body .js-item-product.js-item-product.js-item-product.js-item-product.js-it
   height:16px !important;
   transition:none !important;
 }
+/* ===== POPUP RASPADINHA (15/12/2026) ===== */
+html body #sg-pop{display:none!important}
+html body #sg-rp{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:Jost,Arial,sans-serif;animation:rpIn .25s ease}
+@keyframes rpIn{from{opacity:0}to{opacity:1}}
+html body #sg-rp [hidden]{display:none!important}
+html body #sg-rp .rp-box{position:relative;display:flex;width:min(960px,100%);height:min(540px,calc(100vh - 32px));background:#fff;border-radius:24px;overflow:hidden}
+html body #sg-rp .rp-main{flex:1 1 50%;min-width:0;box-sizing:border-box;padding:28px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2d190a;overflow:auto}
+html body #sg-rp .rp-photo{flex:1 1 50%;background-size:cover;background-position:center 20%;background-repeat:no-repeat;background-color:#2d190a}
+html body #sg-rp .rp-x{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(235,235,235,.92);color:#2d190a;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html body #sg-rp .rp-logo{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:26px;letter-spacing:.22em;padding-left:.22em;margin:0 0 18px;color:#2d190a}
+html body #sg-rp .rp-t{font-family:Jost,Arial,sans-serif;font-size:30px;font-weight:500;line-height:1.15;margin:0 0 8px;color:#2d190a;text-align:center}
+html body #sg-rp .rp-s{font-size:15px;line-height:1.4;color:#777;margin:0 0 22px;text-align:center}
+html body #sg-rp .rp-ticket{position:relative;width:100%;max-width:380px;height:210px;border-radius:18px;overflow:hidden;background:#2d190a;color:#fff;display:flex;align-items:center;justify-content:center}
+html body #sg-rp .rp-ticket.on::before,html body #sg-rp .rp-ticket.on::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff;z-index:2}
+html body #sg-rp .rp-ticket.on::before{left:-11px}
+html body #sg-rp .rp-ticket.on::after{right:-11px}
+html body #sg-rp .rp-prize{display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;color:#fff}
+html body #sg-rp .rp-prize b{font-size:19px;font-weight:600}
+html body #sg-rp .rp-prize span{font-size:13px;opacity:.8}
+html body #sg-rp .rp-cv{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s ease}
+html body #sg-rp .rp-btn{display:block;width:100%;max-width:380px;height:56px;margin-top:18px;border:0;border-radius:999px;background:#2d190a;color:#fff;font-family:Jost,Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px rgba(45,25,10,.18)}
+html body #sg-rp .rp-no{margin-top:16px;padding:0 0 1px;background:none;border:0;border-bottom:1px solid #aaa;border-radius:0;color:#888;font-family:Jost,Arial,sans-serif;font-size:15px;cursor:pointer}
+html body #sg-rp .rp-in{display:block;width:100%;max-width:380px;height:56px;box-sizing:border-box;padding:0 16px;border:1px solid #9a7b4d;border-radius:12px;background:#fff;color:#2d190a;font-family:Jost,Arial,sans-serif;font-size:16px;text-align:center;outline:0}
+html body #sg-rp .rp-in:focus{box-shadow:0 0 0 3px rgba(154,123,77,.25)}
+html body #sg-rp .rp-fine{max-width:380px;margin:16px 0 0;font-size:12.5px;line-height:1.5;color:#999;text-align:center}
+html body #sg-rp .rp-msg{min-height:20px;margin-top:12px;font-size:14px;color:#8b1e1e;text-align:center}
+html body #sg-rp .rp-check{width:70px;height:70px;border-radius:50%;background:#f3ece0;color:#9a7b4d;display:flex;align-items:center;justify-content:center;margin:0 0 20px}
+html body #sg-rp .rp-code{width:100%;max-width:380px;box-sizing:border-box;padding:28px 16px 24px;border:2px dashed #dcc9a6;border-radius:18px;background:#faf8f4;display:flex;flex-direction:column;align-items:center;gap:14px}
+html body #sg-rp .rp-cod{font-family:Georgia,serif;font-size:28px;font-weight:600;letter-spacing:.12em;color:#2d190a}
+html body #sg-rp .rp-copy{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 18px;border:0;border-radius:999px;background:#2d190a;color:#fff;font-family:Jost,Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+html body #sg-rpg{position:fixed;left:18px;bottom:18px;z-index:9985}
+html body #sg-rpg .rpg-b{width:58px;height:58px;border:0;border-radius:50%;background:#9a7b4d;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;animation:rpPulse 2.4s infinite}
+html body #sg-rpg .rpg-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border:0;border-radius:50%;background:#fff;color:#2d190a;box-shadow:0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+@keyframes rpPulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 0 rgba(154,123,77,.5)}70%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 14px rgba(154,123,77,0)}}
+@media (max-width:767px){
+  html body #sg-rp .rp-box{flex-direction:column;height:auto;max-height:calc(100vh - 32px);overflow-y:auto;border-radius:22px}
+  html body #sg-rp .rp-photo{order:-1;flex:0 0 150px;background-position:center 25%}
+  html body #sg-rp .rp-main{flex:1 1 auto;padding:22px 20px 24px;overflow:visible}
+  html body #sg-rp .rp-x{top:10px;right:10px;width:38px;height:38px}
+  html body #sg-rp .rp-t{font-size:24px}
+  html body #sg-rp .rp-s{margin-bottom:16px}
+  html body #sg-rp .rp-ticket{height:170px}
+  html body #sg-rp .rp-btn{height:52px;margin-top:14px}
+  html body #sg-rpg{left:12px;bottom:12px}
+}
