@@ -112,7 +112,7 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
   html body .js-item-product.js-item-product.js-item-product .item-price{line-height:1.2!important}
   html body .js-item-product.js-item-product.js-item-product .item-colors{left:12px!important}
 }
-/* ===== GRADE VOGUE - HOVER MESMO TAMANHO v2 (15/12/2026) ===== */
+/* ===== GRADE VOGUE - HOVER v3 + CORACAO ESTAVEL (15/12/2026) ===== */
 @media (min-width:768px){
   html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-hover-img{
     position:absolute !important;
@@ -127,15 +127,33 @@ html body .js-item-product.js-item-product.js-item-product .sg-hover-img{backgro
     box-sizing:border-box !important;
     transform:none !important;
     transition:opacity .25s ease !important;
-    background-color:transparent !important;
+    background-color:#f2f2f2 !important;
     background-repeat:no-repeat !important;
     background-position:center center !important;
     background-size:contain !important;
     background-origin:content-box !important;
-    background-clip:content-box !important;
+    background-clip:border-box !important;
     mix-blend-mode:multiply !important;
   }
   html body .js-item-product.js-item-product.js-item-product .item-description{
     padding-right:0 !important;
   }
+}
+
+/* coracao: tamanho fixo mesmo quando a Nuvemshop troca o icone (desktop e mobile) */
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [data-fav-id]{
+  position:absolute !important;
+  top:8px !important;
+  right:8px !important;
+  bottom:auto !important;
+  left:auto !important;
+  width:24px !important;
+  height:24px !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [data-fav-id] svg{
+  width:16px !important;
+  height:16px !important;
+  transition:none !important;
 }
