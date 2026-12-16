@@ -202,3 +202,10 @@ html body #sg-rpg .rpg-x{position:absolute;top:-6px;right:-6px;width:22px;height
   html body #sg-rp .rp-btn{height:52px;margin-top:14px}
   html body #sg-rpg{left:12px;bottom:12px}
 }
+/* ===== POPUP RASPADINHA - FOTO MOBILE (15/12/2026) ===== */
+@media (max-width:767px){
+  html body #sg-rp .rp-photo{
+    flex:0 0 clamp(150px,26vh,210px) !important;
+    background-position:center 58% !important;
+  }
+}
