@@ -128,3 +128,212 @@
   window.addEventListener('resize',function(){ clearTimeout(r); r=setTimeout(fix,300); });
 })();
 
+// POPUP RASPADINHA DUBAI (15/12/2026)
+(function(){
+  if(/^\/(cart|carrinho|checkout|account)/.test(location.pathname)) return;
+  var CUPOM='VALEFRETE';
+  var FOTO='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@80c8e12fd0a81d9c171d115d377ddf7dfba5dfa7/popup.jpg';
+  var K_DONE='sg_rp_done',K_GIFT='sg_rp_gift_x',K_SEEN='sg_rp_seen';
+  function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function sget(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+  function sset(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+
+  var pre=new Image();pre.src=FOTO;
+
+  /* remove o popup antigo de e-mail assim que ele aparecer */
+  try{
+    var obs=new MutationObserver(function(){
+      var o=document.getElementById('sg-pop');
+      if(o&&o.parentNode)o.parentNode.removeChild(o);
+    });
+    obs.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(function(){obs.disconnect()},12000);
+  }catch(e){}
+
+  var ICON={
+    gift:function(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>'},
+    x:function(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>'},
+    check:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    copy:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'
+  };
+
+  var stage=lget(K_DONE)==='1'?'coupon':'scratch';
+  var overlay=null,gift=null,prevOverflow='';
+
+  function sendNews(email){
+    var t=document.querySelector('[class*="newsletter"] input[type="email"],form[action*="newsletter"] input[type="email"],footer input[type="email"]');
+    if(!t||(overlay&&overlay.contains(t)))return false;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(t,email);
+    t.dispatchEvent(new Event('input',{bubbles:true}));
+    t.dispatchEvent(new Event('change',{bubbles:true}));
+    var f=t.closest('form'),b=f&&f.querySelector('[type="submit"],button');
+    if(b)b.click();else if(f){f.requestSubmit?f.requestSubmit():f.submit()}
+    return true;
+  }
+
+  function html(){
+    if(stage==='scratch'||stage==='reveal'){
+      var rv=stage==='reveal';
+      return '<div class="rp-logo">DUBAI</div>'
+        +'<div class="rp-t">Tente a sorte</div>'
+        +'<p class="rp-s">'+(rv?'Veja o que você ganhou':'Raspe abaixo para descobrir seu prêmio')+'</p>'
+        +'<div class="rp-ticket'+(rv?' on':'')+'"><div class="rp-prize">'+ICON.gift(30)+'<b>Você ganhou frete grátis</b><span>na sua primeira compra</span></div>'+(rv?'':'<canvas class="rp-cv"></canvas>')+'</div>'
+        +'<button type="button" class="rp-btn rp-collect"'+(rv?'':' hidden')+'>Coletar</button>'
+        +'<button type="button" class="rp-no">Não, obrigado</button>';
+    }
+    if(stage==='email'){
+      return '<div class="rp-t">Você ganhou frete grátis<br>na primeira compra</div>'
+        +'<p class="rp-s">Digite seu e-mail para liberar o cupom</p>'
+        +'<input class="rp-in" type="email" placeholder="Seu melhor e-mail" autocomplete="email">'
+        +'<button type="button" class="rp-btn rp-go">Continuar</button>'
+        +'<p class="rp-fine">Ao se inscrever, você concorda em receber nossos e-mails. Pode cancelar quando quiser.</p>'
+        +'<div class="rp-msg" aria-live="polite"></div>';
+    }
+    return '<div class="rp-check">'+ICON.check+'</div>'
+      +'<div class="rp-t">Seu cupom está pronto!</div>'
+      +'<p class="rp-s">Use no checkout para garantir seu frete grátis</p>'
+      +'<div class="rp-code"><span class="rp-cod">'+CUPOM+'</span><button type="button" class="rp-copy">'+ICON.copy+'<span>Copiar</span></button></div>'
+      +'<button type="button" class="rp-btn rp-cont">Continuar comprando</button>';
+  }
+
+  function scratch(m){
+    var cv=m.querySelector('.rp-cv'),t=m.querySelector('.rp-ticket');
+    if(!cv||!t)return;
+    var w=t.clientWidth,h=t.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    var c=cv.getContext('2d');c.scale(dpr,dpr);
+    var g=c.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'#d3b982');g.addColorStop(.5,'#c2a263');g.addColorStop(1,'#d9c28f');
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.fillStyle='#fff';c.font='italic 600 26px Georgia,serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillText('Raspe aqui',w/2,h/2);
+    c.globalCompositeOperation='destination-out';
+    c.lineWidth=46;c.lineCap='round';c.lineJoin='round';
+    var down=false,last=null,moves=0,done=false;
+    function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+    function line(a,b){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+    function pct(){
+      var d=c.getImageData(0,0,cv.width,cv.height).data,tot=0,cl=0;
+      for(var i=3;i<d.length;i+=92){tot++;if(d[i]<128)cl++}
+      return cl/tot;
+    }
+    function finish(){
+      if(done)return;done=true;stage='reveal';
+      cv.style.opacity='0';
+      t.classList.add('on');
+      var s=m.querySelector('.rp-s');if(s)s.textContent='Veja o que você ganhou';
+      var col=m.querySelector('.rp-collect');if(col)col.hidden=false;
+      setTimeout(function(){if(cv.parentNode)cv.parentNode.removeChild(cv)},600);
+    }
+    cv.addEventListener('pointerdown',function(e){
+      down=true;last=pos(e);
+      try{cv.setPointerCapture(e.pointerId)}catch(x){}
+      line(last,last);e.preventDefault();
+    });
+    cv.addEventListener('pointermove',function(e){
+      if(!down||done)return;
+      var p=pos(e);line(last,p);last=p;
+      if(++moves%8===0&&pct()>=.4)finish(); /* .4 = 40% raspado */
+    });
+    function up(){
+      if(!down)return;down=false;
+      if(!done&&pct()>=.4)finish();
+    }
+    cv.addEventListener('pointerup',up);
+    cv.addEventListener('pointercancel',up);
+  }
+
+  function bind(m){
+    var q=function(s){return m.querySelector(s)};
+    if(stage==='scratch'||stage==='reveal'){
+      q('.rp-no').onclick=close;
+      q('.rp-collect').onclick=function(){stage='email';draw()};
+      if(stage==='scratch')scratch(m);
+    }else if(stage==='email'){
+      var inp=q('.rp-in'),msg=q('.rp-msg');
+      var go=function(){
+        var v=inp.value.trim();
+        if(!/^\S+@\S+\.\S+$/.test(v)){msg.textContent='Digite um e-mail válido.';return}
+        if(!sendNews(v)){msg.textContent='Não foi possível enviar agora. Tente pelo rodapé do site.';return}
+        lset('sg_news','ok');lset(K_DONE,'1');
+        stage='coupon';draw();
+      };
+      q('.rp-go').onclick=go;
+      inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go()}};
+      setTimeout(function(){inp.focus()},250);
+    }else{
+      var b=q('.rp-copy');
+      b.onclick=function(){
+        var ok=function(){b.querySelector('span').textContent='Copiado'};
+        var fb=function(){
+          var ta=document.createElement('textarea');
+          ta.value=CUPOM;ta.style.position='fixed';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();
+          try{document.execCommand('copy')}catch(e){}
+          document.body.removeChild(ta);ok();
+        };
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(CUPOM).then(ok,fb);else fb();
+      };
+      q('.rp-cont').onclick=close;
+    }
+  }
+
+  function draw(){
+    var m=overlay.querySelector('.rp-main');
+    m.innerHTML=html();bind(m);
+  }
+
+  function onKey(e){if(e.key==='Escape')close()}
+
+  function open(){
+    if(overlay)return;
+    hideGift();
+    overlay=document.createElement('div');
+    overlay.id='sg-rp';
+    overlay.setAttribute('role','dialog');
+    overlay.setAttribute('aria-modal','true');
+    overlay.innerHTML='<div class="rp-box"><button type="button" class="rp-x" aria-label="Fechar">'+ICON.x(20)+'</button><div class="rp-main"></div><div class="rp-photo" style="background-image:url('+FOTO+')"></div></div>';
+    document.body.appendChild(overlay);
+    prevOverflow=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    overlay.addEventListener('click',function(e){if(e.target===overlay)close()});
+    overlay.querySelector('.rp-x').onclick=close;
+    document.addEventListener('keydown',onKey,true);
+    draw();
+  }
+
+  function close(){
+    if(!overlay)return;
+    document.removeEventListener('keydown',onKey,true);
+    if(overlay.parentNode)overlay.parentNode.removeChild(overlay);
+    overlay=null;
+    document.body.style.overflow=prevOverflow;
+    showGift();
+  }
+
+  function hideGift(){
+    if(gift&&gift.parentNode)gift.parentNode.removeChild(gift);
+    gift=null;
+  }
+
+  function showGift(){
+    if(gift||overlay)return;
+    var gx=parseInt(lget(K_GIFT)||'0',10)||0;
+    if(Date.now()-gx<3*864e5)return; /* X do presente: some por 3 dias */
+    gift=document.createElement('div');
+    gift.id='sg-rpg';
+    gift.innerHTML='<button type="button" class="rpg-b" aria-label="Abrir presente">'+ICON.gift(26)+'</button><button type="button" class="rpg-x" aria-label="Dispensar">'+ICON.x(11)+'</button>';
+    document.body.appendChild(gift);
+    gift.querySelector('.rpg-b').onclick=open;
+    gift.querySelector('.rpg-x').onclick=function(e){
+      e.stopPropagation();lset(K_GIFT,String(Date.now()));hideGift();
+    };
+  }
+
+  if(stage!=='coupon'&&!sget(K_SEEN)){
+    setTimeout(function(){sset(K_SEEN,'1');open()},4000);
+  }else{
+    showGift();
+  }
+})();
