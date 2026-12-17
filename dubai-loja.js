@@ -414,7 +414,7 @@
   +'#sg-hv .sg-hv-t{font-family:"EB Garamond","Cormorant Garamond",Garamond,Georgia,serif!important;font-style:italic!important;font-weight:400!important;font-size:clamp(26px,3.1vw,46px)!important;line-height:1.15!important;letter-spacing:0!important;text-transform:none!important;text-align:center!important;color:#fff!important;margin:0 0 22px!important;text-shadow:0 2px 14px rgba(0,0,0,.35)}'
   +'#sg-hv .sg-hv-links{display:flex;justify-content:center;gap:44px}'
   +'html body #sg-hv a.sg-hv-a{font-family:Jost,Arial,sans-serif!important;font-size:13px!important;font-weight:500!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#fff!important;text-decoration:none!important;padding:0 0 3px!important;margin:0!important;border:0!important;border-bottom:1px solid #fff!important;border-radius:0!important;background:transparent!important}'
-  +'@media (max-width:767px){#sg-hv .sg-hv-txt{bottom:11%}#sg-hv .sg-hv-links{gap:30px}#sg-hv img{object-position:center 50%}}';
+    +'@media (max-width:767px){#sg-hv .sg-hv-txt{bottom:calc(3% + env(safe-area-inset-bottom,0px))}#sg-hv .sg-hv-t{font-size:22px!important;margin:0 0 14px!important}#sg-hv .sg-hv-links{gap:30px}#sg-hv img{object-position:center 50%}}';
   document.head.appendChild(st);
 
   var lk=document.createElement('link');
