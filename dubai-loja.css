@@ -209,40 +209,60 @@ html body #sg-rpg .rpg-x{position:absolute;top:-6px;right:-6px;width:22px;height
     background-position:center 58% !important;
   }
 }
-/* ===== GRADE ESTILO BERLUTI (16/12/2026) ===== */
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding{padding-bottom:125%!important;height:0!important;background:#edecea!important}
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-image,
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=item-image],
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-swipe{background-color:#edecea!important}
+/* ===== GRADE ESTILO BERLUTI v2 (17/12/2026) ===== */
 
-/* oculos do meio pra baixo (20% = quanto desce; aumente pra descer mais) */
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding img:not(.sg-hover-img){top:20%!important}
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-hover-img{top:20%!important;background-color:#edecea!important}
+/* espaco entre produtos quase imperceptivel */
+html body .js-product-table.row-grid{margin-left:0!important;margin-right:0!important}
+html body .js-product-table.row-grid .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product{padding-left:0!important;padding-right:0!important}
+html body .sg-row.sg-row.sg-row{gap:1px!important}
 
-/* nome e preco: fonte, cor e tamanho estilo Berluti */
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-name,
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-price{font-family:Tinos,"Times New Roman",Times,serif!important;font-weight:400!important;font-size:17px!important;line-height:1.3!important;letter-spacing:0!important;color:#1a1a1a!important}
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=compare]{font-family:Tinos,"Times New Roman",Times,serif!important;font-weight:400!important;font-size:14px!important;letter-spacing:0!important;color:#8a8a8a!important}
+/* quadrado alto, fundo bege claro */
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding{padding-bottom:125%!important;height:0!important;background:#ebe7df!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-image,
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=item-image],
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-swipe,
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-swipe img,
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-hover-img{background-color:#ebe7df!important}
+
+/* oculos do meio pra baixo: espaco interno (topo 54%, laterais 14%, base 4%) */
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding img:not(.sg-hover-img){padding:54% 14% 4%!important;box-sizing:border-box!important;object-fit:contain!important;mix-blend-mode:multiply!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-hover-img{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;margin:0!important;padding:54% 14% 4%!important;box-sizing:border-box!important;transform:none!important;transition:opacity .25s ease!important;background-repeat:no-repeat!important;background-position:center center!important;background-size:contain!important;background-origin:content-box!important;background-clip:border-box!important;mix-blend-mode:multiply!important}
+
+/* nome e preco: fonte serifada */
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-name,
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-price{font-family:Tinos,"Times New Roman",Times,serif!important;font-weight:400!important;line-height:1.3!important;letter-spacing:0!important;color:#1a1a1a!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=compare]{font-family:Tinos,"Times New Roman",Times,serif!important;font-weight:400!important;letter-spacing:0!important;color:#8a8a8a!important}
 
 /* barrinhas de cor */
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors{display:flex!important;align-items:center!important;gap:2px!important}
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet{position:relative!important;display:block!important;width:30px!important;min-width:30px!important;height:6px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet:first-child::after{content:""!important;position:absolute;left:0;right:0;bottom:-4px;height:1px;background:#1a1a1a!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors{display:flex!important;align-items:center!important;gap:2px!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet{position:relative!important;display:block!important;width:30px!important;min-width:30px!important;height:6px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet:first-child::after{content:""!important;position:absolute;left:0;right:0;bottom:-4px;height:1px;background:#1a1a1a!important}
 
 @media (min-width:768px){
-  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-description{border-left:14px solid transparent!important;border-right:12px solid transparent!important;padding-top:14px!important;padding-bottom:44px!important}
-  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors{top:62px!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-description{margin:0!important;padding:16px 20px 24px!important;border:0!important;position:relative!important;min-height:0!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product a.item-link{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;column-gap:12px!important;margin:0!important;padding:0!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-name{order:1!important;flex:1 1 auto!important;margin:0!important;padding:0!important;transform:none!important;font-size:15px!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-price-container{order:2!important;flex:0 0 auto!important;margin:0!important;padding:0!important;transform:none!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-price{font-size:15px!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=compare]{font-size:13px!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors{order:4!important;flex:1 1 100%!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;height:auto!important;min-height:0!important;margin:9px 0 0!important;padding:0!important;justify-content:flex-start!important}
 }
 
 @media (max-width:767px){
-  /* celular com deslize: oculos do meio pra baixo */
-  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding .sg-swipe img{padding:45% 10% 0!important;box-sizing:border-box!important}
-  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-name,
-  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-price{font-size:13px!important}
-  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=compare]{font-size:11px!important}
-  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet{width:22px!important;min-width:22px!important;height:5px!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-name,
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-price{font-size:13px!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=compare]{font-size:11px!important}
+  html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet{width:22px!important;min-width:22px!important;height:5px!important}
+  /* fotos do celular: so duas, com encaixe e barra propria */
+  html body .js-item-product .sg-swipe{scroll-snap-type:x mandatory;scrollbar-width:none}
+  html body .js-item-product .sg-swipe::-webkit-scrollbar{display:none}
+  html body .js-item-product .sg-swipe img{scroll-snap-align:start}
+  html body .js-item-product .sg-swipe-bar{display:none!important}
 }
+html body .js-item-product .sg-bar2{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:5;background:rgba(26,26,26,.12);pointer-events:none}
+html body .js-item-product .sg-bar2 i{display:block;width:50%;height:100%;background:#1a1a1a}
 
 /* titulo Dubai Sugestoes */
-html body .sg-sug-titulo{font-family:Tinos,"Times New Roman",Times,serif!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important;color:#1a1a1a!important}
+html body .sg-sug-titulo{display:block!important;font-family:Tinos,"Times New Roman",Times,serif!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important;color:#1a1a1a!important;margin:0 0 4px!important;padding:0!important}
+html body .sg-sug-titulo::before,html body .sg-sug-titulo::after{display:none!important}
 @media (max-width:767px){html body .sg-sug-titulo{font-size:19px!important}}
