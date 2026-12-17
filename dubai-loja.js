@@ -394,3 +394,59 @@
   document.addEventListener('touchstart',aoClicar,true);
   document.addEventListener('click',aoClicar,true);
 })();
+// HERO TELA CHEIA (16/12/2026)
+(function(){
+  if(location.pathname.replace(/\/+$/,'')!=='') return; /* so na pagina inicial */
+  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@ed6f28ea1f79912419398faa8568e9b14a7749d3/';
+  var LINK_ELAS='/oculos-de-sol-feminino-1hlzw/';
+  var LINK_ELES='/oculos-de-sol-masculino-1b8be/';
+
+  document.documentElement.classList.add('sg-home');
+  var st=document.createElement('style');
+  st.textContent=''
+  +'html.sg-home .lv-hero,html.sg-home .lvyt,html.sg-home .lvcov,html.sg-home .lvtx{display:none!important}'
+  +'.sg-hv-off{display:none!important}'
+  +'#sg-hv{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;margin:0;padding:0;background:#2d190a;z-index:0}'
+  +'#sg-hv picture,#sg-hv img{display:block;width:100%;height:100%}'
+  +'#sg-hv img{object-fit:cover;object-position:center 62%}'
+  +'#sg-hv::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.30) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.45) 100%)}'
+  +'#sg-hv .sg-hv-txt{position:absolute;left:0;right:0;bottom:9%;z-index:2;text-align:center;padding:0 20px;box-sizing:border-box}'
+  +'#sg-hv .sg-hv-t{font-family:"EB Garamond","Cormorant Garamond",Garamond,Georgia,serif!important;font-style:italic!important;font-weight:400!important;font-size:clamp(26px,3.1vw,46px)!important;line-height:1.15!important;letter-spacing:0!important;text-transform:none!important;text-align:center!important;color:#fff!important;margin:0 0 22px!important;text-shadow:0 2px 14px rgba(0,0,0,.35)}'
+  +'#sg-hv .sg-hv-links{display:flex;justify-content:center;gap:44px}'
+  +'html body #sg-hv a.sg-hv-a{font-family:Jost,Arial,sans-serif!important;font-size:13px!important;font-weight:500!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#fff!important;text-decoration:none!important;padding:0 0 3px!important;margin:0!important;border:0!important;border-bottom:1px solid #fff!important;border-radius:0!important;background:transparent!important}'
+  +'@media (max-width:767px){#sg-hv .sg-hv-txt{bottom:11%}#sg-hv .sg-hv-links{gap:30px}#sg-hv img{object-position:center 50%}}';
+  document.head.appendChild(st);
+
+  var lk=document.createElement('link');
+  lk.rel='stylesheet';
+  lk.href='https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400&display=swap';
+  document.head.appendChild(lk);
+
+  function montar(final){
+    if(document.getElementById('sg-hv')) return true;
+    var s=document.querySelector('.js-home-main-slider,.js-home-slider,.home-slider,[class*="home-slider"]');
+    var ref=null;
+    if(s){ ref=s.closest('section')||s; }
+    else if(final){
+      var m=document.querySelector('main,#main-content,.js-main-content');
+      ref=m&&m.firstElementChild;
+    }
+    if(!ref||!ref.parentNode) return false;
+    var h=document.createElement('div');
+    h.id='sg-hv';
+    h.innerHTML='<picture><source media="(max-width:767px),(orientation:portrait)" srcset="'+BASE+'hero-mobile.jpg"><img src="'+BASE+'hero-desktop.jpg" alt="Dubai" fetchpriority="high"></picture>'
+      +'<div class="sg-hv-txt"><p class="sg-hv-t">Quem aprecia o sol, aprecia o momento</p>'
+      +'<div class="sg-hv-links"><a class="sg-hv-a" href="'+LINK_ELAS+'">Para elas</a><a class="sg-hv-a" href="'+LINK_ELES+'">Para eles</a></div></div>';
+    ref.parentNode.insertBefore(h,ref);
+    if(s) ref.classList.add('sg-hv-off');
+    return true;
+  }
+
+  function iniciar(){
+    if(montar(false)) return;
+    var obs=new MutationObserver(function(){ if(montar(false)) obs.disconnect(); });
+    obs.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(function(){ montar(true); obs.disconnect(); },3500);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+})();
