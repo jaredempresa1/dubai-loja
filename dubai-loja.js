@@ -450,3 +450,33 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
 })();
+// GRADE BERLUTI - fonte + Dubai Sugestoes (16/12/2026)
+(function(){
+  var lk=document.createElement('link');
+  lk.rel='stylesheet';
+  lk.href='https://fonts.googleapis.com/css2?family=Tinos:wght@400&display=swap';
+  document.head.appendChild(lk);
+
+  var RE=/^\s*produtos?\s+similares?\s*$/i;
+  function renomear(){
+    var els=document.querySelectorAll('h1,h2,h3,h4,h5,.h1,.h2,.h3,.h4,.h5,[class*="title"],[class*="heading"]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.childElementCount===0&&RE.test(el.textContent)){
+        el.textContent='Dubai Sugestões';
+        el.classList.add('sg-sug-titulo');
+      }
+    }
+  }
+  renomear();
+  [400,1200,2500,5000].forEach(function(t){setTimeout(renomear,t)});
+  try{
+    var r=null;
+    var obs=new MutationObserver(function(){
+      if(r) return;
+      r=setTimeout(function(){r=null;renomear()},200);
+    });
+    obs.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(function(){obs.disconnect()},15000);
+  }catch(e){}
+})();
