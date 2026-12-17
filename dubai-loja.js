@@ -2,7 +2,7 @@
 // GRADE VOGUE - final margem e hover (15/12/2026)
 (function(){
   function fix(){
-    if(window.innerWidth < 768) return;
+    return;
     document.querySelectorAll('.js-item-product .item-name').forEach(function(el){
       el.style.setProperty('transform','none','important');
       el.style.setProperty('margin-left','8px','important');
@@ -94,7 +94,7 @@
 // GRADE VOGUE - nome alinhado com a margem do quadrado
 (function(){
   function fix(){
-    if(window.innerWidth < 768) return;
+    return;
     document.querySelectorAll('.js-item-product .item-description, .js-item-product a.item-link, .js-item-product .item-name').forEach(function(el){
       el.style.setProperty('margin-left','0','important');
       el.style.setProperty('padding-left','0','important');
@@ -111,7 +111,7 @@
 // GRADE VOGUE - respiro nome e preco igual a referencia (desktop)
 (function(){
   function fix(){
-    if(window.innerWidth < 768) return;
+    return;
     document.querySelectorAll('.js-item-product .item-name').forEach(function(el){
       el.style.setProperty('transform','translateX(8px)','important');
     });
