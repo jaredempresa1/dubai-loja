@@ -450,33 +450,120 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
 })();
-// GRADE BERLUTI - fonte + Dubai Sugestoes (16/12/2026)
+// GRADE BERLUTI v2 - titulo, sugestoes e fotos do celular (17/12/2026)
 (function(){
-  var lk=document.createElement('link');
-  lk.rel='stylesheet';
-  lk.href='https://fonts.googleapis.com/css2?family=Tinos:wght@400&display=swap';
-  document.head.appendChild(lk);
+  if(!document.getElementById('sg-tinos')){
+    var lk=document.createElement('link');
+    lk.id='sg-tinos';
+    lk.rel='stylesheet';
+    lk.href='https://fonts.googleapis.com/css2?family=Tinos:wght@400&display=swap';
+    document.head.appendChild(lk);
+  }
 
-  var RE=/^\s*produtos?\s+similares?\s*$/i;
+  var RE=/^\s*(produtos?\s+similares?|dubai\s+sugest(ões|oes))\s*$/i;
+  var titulos=[];
+
+  function posicionar(){
+    var alvo=window.innerWidth<768?16:28;
+    titulos.forEach(function(el){
+      if(!document.body.contains(el)) return;
+      el.style.transform='none';
+      var d=alvo-el.getBoundingClientRect().left;
+      if(Math.abs(d)>1) el.style.transform='translateX('+d+'px)';
+    });
+  }
+
   function renomear(){
     var els=document.querySelectorAll('h1,h2,h3,h4,h5,.h1,.h2,.h3,.h4,.h5,[class*="title"],[class*="heading"]');
     for(var i=0;i<els.length;i++){
       var el=els[i];
       if(el.childElementCount===0&&RE.test(el.textContent)){
-        el.textContent='Dubai Sugestões';
+        if(!/sugest/i.test(el.textContent)) el.textContent='Dubai Sugestões';
         el.classList.add('sg-sug-titulo');
+        if(titulos.indexOf(el)<0) titulos.push(el);
+      }
+    }
+    posicionar();
+  }
+
+  function achar(t){
+    var n=t;
+    for(var i=0;i<8&&n&&n!==document.body;i++){
+      var ss=n.querySelectorAll?n.querySelectorAll('.swiper,.swiper-container'):[];
+      for(var j=0;j<ss.length;j++){
+        if(ss[j].swiper&&ss[j].querySelector('.js-item-product')) return ss[j];
+      }
+      n=n.parentNode;
+    }
+    return null;
+  }
+
+  function espiar(){
+    if(window.innerWidth>=768) return;
+    titulos.forEach(function(t){
+      var s=achar(t);
+      if(!s||s.__sgPeek) return;
+      try{
+        var sw=s.swiper;
+        [sw.params,sw.originalParams].forEach(function(p){
+          if(p){p.slidesPerView=1.18;p.spaceBetween=2;p.slidesPerGroup=1}
+        });
+        sw.update();
+        s.__sgPeek=1;
+      }catch(e){}
+    });
+  }
+
+  function fotos(){
+    if(window.innerWidth>=768) return;
+    var ss=document.querySelectorAll('.js-item-product .sg-swipe');
+    for(var i=0;i<ss.length;i++){
+      var s=ss[i];
+      var imgs=s.querySelectorAll('img');
+      var total=imgs.length;
+      for(var j=total-1;j>=2;j--){
+        if(imgs[j].parentNode) imgs[j].parentNode.removeChild(imgs[j]);
+      }
+      if(total>=2&&!s.__sgBar){
+        s.__sgBar=1;
+        var tile=s.parentNode;
+        var bar=document.createElement('div');
+        bar.className='sg-bar2';
+        bar.innerHTML='<i></i>';
+        tile.appendChild(bar);
+        (function(s,bar){
+          var ind=bar.firstChild;
+          function up(){
+            var m=s.scrollWidth-s.clientWidth;
+            var p=m>0?Math.min(1,Math.max(0,s.scrollLeft/m)):0;
+            ind.style.transform='translateX('+(p*100)+'%)';
+          }
+          s.addEventListener('scroll',up,{passive:true});
+          up();
+        })(s,bar);
       }
     }
   }
-  renomear();
-  [400,1200,2500,5000].forEach(function(t){setTimeout(renomear,t)});
+
+  function tudo(){renomear();espiar();fotos()}
+
+  tudo();
+  [400,1200,2500,5000,8000].forEach(function(t){setTimeout(tudo,t)});
+
   try{
     var r=null;
-    var obs=new MutationObserver(function(){
+    new MutationObserver(function(){
       if(r) return;
-      r=setTimeout(function(){r=null;renomear()},200);
-    });
-    obs.observe(document.documentElement,{childList:true,subtree:true});
-    setTimeout(function(){obs.disconnect()},15000);
+      r=setTimeout(function(){r=null;tudo()},250);
+    }).observe(document.documentElement,{childList:true,subtree:true});
   }catch(e){}
+
+  var rs=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(rs);
+    rs=setTimeout(function(){
+      titulos.forEach(function(t){var s=achar(t);if(s)s.__sgPeek=0});
+      tudo();
+    },300);
+  });
 })();
