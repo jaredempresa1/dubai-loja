@@ -217,12 +217,12 @@ html body .js-product-table.row-grid .js-item-product.js-item-product.js-item-pr
 html body .sg-row.sg-row.sg-row{gap:1px!important}
 
 /* quadrado alto, fundo bege claro */
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding{padding-bottom:125%!important;height:0!important;background:#ebe7df!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding{padding-bottom:125%!important;height:0!important;background:#ece9e4!important}
 html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-image,
 html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product [class*=item-image],
 html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-swipe,
 html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-swipe img,
-html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-hover-img{background-color:#ebe7df!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .sg-hover-img{background-color:#ece9e4!important}
 
 /* oculos do meio pra baixo: espaco interno (topo 54%, laterais 14%, base 4%) */
 html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .js-item-image-padding img:not(.sg-hover-img){padding:54% 14% 4%!important;box-sizing:border-box!important;object-fit:contain!important;mix-blend-mode:multiply!important}
@@ -266,3 +266,13 @@ html body .js-item-product .sg-bar2 i{display:block;width:50%;height:100%;backgr
 html body .sg-sug-titulo{display:block!important;font-family:Tinos,"Times New Roman",Times,serif!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important;color:#1a1a1a!important;margin:0 0 4px!important;padding:0!important}
 html body .sg-sug-titulo::before,html body .sg-sug-titulo::after{display:none!important}
 @media (max-width:767px){html body .sg-sug-titulo{font-size:19px!important}}
+/* ===== SUGESTOES NO CELULAR (17/12/2026) ===== */
+html body .sg-sug .swiper-slide-duplicate{display:none!important}
+@media (max-width:767px){
+  html body .sg-sug .swiper-wrapper{display:flex!important;flex-wrap:nowrap!important;transform:none!important;width:100%!important;height:auto!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:1px;box-sizing:border-box}
+  html body .sg-sug .swiper-wrapper::-webkit-scrollbar{display:none}
+  html body .sg-sug .swiper-slide{flex:0 0 80%!important;width:80%!important;max-width:80%!important;margin:0!important;height:auto!important;scroll-snap-align:start}
+  html body .sg-sug .sg-swipe{overflow:hidden!important}
+  html body .sg-sug .sg-swipe-bar,html body .sg-sug .sg-bar2,html body .sg-sug .sg-grid-dots{display:none!important}
+  html body .sg-sug-next{position:absolute;right:10px;top:40%;z-index:8;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:0;background:rgba(140,140,140,.78);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+}
