@@ -397,7 +397,7 @@
 // HERO TELA CHEIA (16/12/2026)
 (function(){
   if(location.pathname.replace(/\/+$/,'')!=='') return; /* so na pagina inicial */
-  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@ed6f28ea1f79912419398faa8568e9b14a7749d3/';
+  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@b827bbd42bef7a98187a2b62675fe9cf8749f1ab/';
   var LINK_ELAS='/oculos-de-sol-feminino-1hlzw/';
   var LINK_ELES='/oculos-de-sol-masculino-1b8be/';
 
