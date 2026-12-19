@@ -821,3 +821,166 @@
     }).observe(document.documentElement,{childList:true,subtree:true});
   }catch(e){}
 })();
+// CORES NA GRADE v2 - alvos de clique por cima das barrinhas (18/12/2026)
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.sg-hits{position:absolute;top:0;left:0;width:0;height:0;z-index:9}'
+    +'.sg-hit{position:absolute;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent}';
+  document.head.appendChild(st);
+
+  var cacheGal={};
+  function abs(u){ if(!u) return ''; return u.indexOf('//')===0?'https:'+u:u; }
+  function chave(u){
+    return String(u||'').replace(/^https?:/,'')
+      .replace(/-\d+-\d+\.(webp|jpe?g|png)(\?.*)?$/i,'')
+      .replace(/\.(webp|jpe?g|png)(\?.*)?$/i,'');
+  }
+  function tam(u,w){ return u.replace(/-\d+-\d+\.(webp|jpe?g|png)(\?.*)?$/i,'-'+w+'-0.webp'); }
+  function variantes(card){
+    var el=card.querySelector('[data-variants]');
+    try{ return JSON.parse(el.getAttribute('data-variants'))||[]; }catch(e){ return []; }
+  }
+  function urlProduto(card){
+    var a=card.querySelector('a.item-link,a.js-product-item-image-link-private,a[href*="/produtos/"]');
+    if(!a) return '';
+    try{
+      var u=new URL(a.getAttribute('href'),location.href);
+      if(u.hostname!==location.hostname) u=new URL(u.pathname,location.origin);
+      return u.origin+u.pathname;
+    }catch(e){ return ''; }
+  }
+  function galeria(url){
+    if(!url) return Promise.resolve([]);
+    if(!cacheGal[url]){
+      cacheGal[url]=fetch(url,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){
+        var d=new DOMParser().parseFromString(t,'text/html');
+        var as=d.querySelectorAll('a[href]'),out=[],vistos={};
+        for(var i=0;i<as.length;i++){
+          var h=as[i].getAttribute('href')||'';
+          if(!/\/products\/[^?#]+\.(webp|jpe?g|png)(\?.*)?$/i.test(h)) continue;
+          var k=chave(h);
+          if(vistos[k]) continue;
+          vistos[k]=1;
+          out.push(abs(h));
+        }
+        return out;
+      }).catch(function(){ return []; });
+    }
+    return cacheGal[url];
+  }
+  function segunda(vars,v,gal){
+    var n=gal.length;
+    if(!n) return '';
+    var minha=chave(v.image_url),outras={};
+    vars.forEach(function(x){ if(x!==v&&x.image_url) outras[chave(x.image_url)]=1; });
+    var i0=-1;
+    for(var i=0;i<n;i++){ if(chave(gal[i])===minha){ i0=i; break; } }
+    for(var s=1;s<=n;s++){
+      var g=gal[(i0+s)%n],k=chave(g);
+      if(k!==minha&&!outras[k]) return g;
+    }
+    return '';
+  }
+  function aplicar(card,main,sec){
+    var f=card.querySelector('img.item-image-featured');
+    if(f){
+      f.removeAttribute('srcset');
+      f.removeAttribute('data-srcset');
+      f.removeAttribute('sizes');
+      f.src=tam(main,640);
+    }
+    var h=card.querySelector('.sg-hover-img');
+    if(h) h.style.backgroundImage='url("'+tam(sec||main,640)+'")';
+    var sw=card.querySelector('.sg-swipe');
+    if(sw){
+      var im=sw.querySelectorAll('img');
+      if(im[0]) im[0].src=tam(main,480);
+      if(im[1]){ im[1].removeAttribute('loading'); im[1].src=tam(sec||main,480); }
+      sw.scrollLeft=0;
+    }
+  }
+  function trocar(b){
+    var card=b.closest('.js-item-product');
+    if(!card) return;
+    var vid=b.getAttribute('data-variation-id')||'0';
+    var opt=b.getAttribute('data-option');
+    var todos=card.querySelectorAll('.item-colors .js-color-variant');
+    for(var i=0;i<todos.length;i++) todos[i].classList.remove('sg-cor-on');
+    b.classList.add('sg-cor-on');
+    var vars=variantes(card),v=null;
+    for(var j=0;j<vars.length;j++){
+      if(String(vars[j]['option'+vid])===opt&&vars[j].image_url){ v=vars[j]; break; }
+    }
+    card.__sgTok=(card.__sgTok||0)+1;
+    var tok=card.__sgTok;
+    if(!v) return;
+    var main=abs(v.image_url);
+    aplicar(card,main,'');
+    galeria(urlProduto(card)).then(function(gal){
+      if(card.__sgTok!==tok) return;
+      aplicar(card,main,segunda(vars,v,gal));
+    });
+  }
+
+  function hits(){
+    var cards=document.querySelectorAll('.js-item-product');
+    for(var i=0;i<cards.length;i++){
+      var card=cards[i];
+      var bs=card.querySelectorAll('.item-colors .js-color-variant');
+      var box=null;
+      for(var c=0;c<card.children.length;c++){
+        if(card.children[c].classList.contains('sg-hits')){ box=card.children[c]; break; }
+      }
+      if(!bs.length){ if(box) box.parentNode.removeChild(box); continue; }
+      if(!box){ box=document.createElement('div'); box.className='sg-hits'; card.appendChild(box); }
+      while(box.children.length<bs.length){
+        var sp=document.createElement('span'); sp.className='sg-hit'; box.appendChild(sp);
+      }
+      while(box.children.length>bs.length) box.removeChild(box.lastChild);
+      var cr=card.getBoundingClientRect();
+      for(var k=0;k<bs.length;k++){
+        var r=bs[k].getBoundingClientRect(),h=box.children[k];
+        h.__b=bs[k];
+        if(!r.width||!r.height){ h.style.display='none'; continue; }
+        h.style.display='block';
+        h.style.left=Math.round(r.left-cr.left)+'px';
+        h.style.top=Math.round(r.top-cr.top)+'px';
+        h.style.width=Math.round(r.width)+'px';
+        h.style.height=Math.round(r.height)+'px';
+      }
+    }
+  }
+
+  function aoClicar(e){
+    var h=e.target&&e.target.closest?e.target.closest('.sg-hit'):null;
+    if(!h||!h.__b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    trocar(h.__b);
+  }
+  window.addEventListener('click',aoClicar,true);
+
+  function aquecer(e){
+    var h=e.target&&e.target.closest?e.target.closest('.sg-hit'):null;
+    if(!h||!h.__b) return;
+    var card=h.__b.closest('.js-item-product');
+    if(card&&!card.__sgAq){ card.__sgAq=1; galeria(urlProduto(card)); }
+  }
+  window.addEventListener('mouseover',aquecer,true);
+  window.addEventListener('touchstart',aquecer,{capture:true,passive:true});
+
+  hits();
+  [300,900,1800,3500,6000,10000].forEach(function(t){ setTimeout(hits,t); });
+  try{
+    var r=null;
+    new MutationObserver(function(){
+      if(r) return;
+      r=setTimeout(function(){ r=null; hits(); },250);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+  var rs=null;
+  window.addEventListener('resize',function(){ clearTimeout(rs); rs=setTimeout(hits,250); });
+  window.addEventListener('load',hits);
+  try{ document.fonts.ready.then(hits); }catch(e){}
+})();
