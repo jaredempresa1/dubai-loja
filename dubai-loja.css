@@ -276,3 +276,7 @@ html body .sg-sug .swiper-slide-duplicate{display:none!important}
   html body .sg-sug .sg-swipe-bar,html body .sg-sug .sg-bar2,html body .sg-sug .sg-grid-dots{display:none!important}
   html body .sg-sug-next{position:absolute;right:10px;top:40%;z-index:8;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:0;background:rgba(140,140,140,.78);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 }
+/* ===== CORES CLICAVEIS (18/12/2026) ===== */
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet{box-sizing:content-box!important;padding:7px 0!important;margin:-7px 0!important;background-clip:content-box!important;cursor:pointer!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet::after{content:none!important;display:none!important}
+html body .js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product.js-item-product .item-colors .item-colors-bullet.sg-cor-on::after{content:""!important;display:block!important;position:absolute;left:0;right:0;bottom:3px;height:1px;background:#1a1a1a!important}
