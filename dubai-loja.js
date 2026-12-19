@@ -626,3 +626,145 @@
     rs=setTimeout(tudo,300);
   });
 })();
+// CORES NA GRADE (18/12/2026)
+(function(){
+  var cacheGal={};
+  function abs(u){ if(!u) return ''; return u.indexOf('//')===0?'https:'+u:u; }
+  function chave(u){
+    return String(u||'').replace(/^https?:/,'')
+      .replace(/-\d+-\d+\.(webp|jpe?g|png)(\?.*)?$/i,'')
+      .replace(/\.(webp|jpe?g|png)(\?.*)?$/i,'');
+  }
+  function tam(u,w){ return u.replace(/-\d+-\d+\.(webp|jpe?g|png)(\?.*)?$/i,'-'+w+'-0.webp'); }
+
+  function variantes(card){
+    if(card.__sgV) return card.__sgV;
+    var el=card.querySelector('[data-variants]'),arr=[];
+    try{ arr=JSON.parse(el.getAttribute('data-variants')); }catch(e){}
+    card.__sgV=arr||[];
+    return card.__sgV;
+  }
+
+  function urlProduto(card){
+    var a=card.querySelector('a.item-link,a.js-product-item-image-link-private,a[href*="/produtos/"]');
+    if(!a) return '';
+    try{
+      var u=new URL(a.getAttribute('href'),location.href);
+      if(u.hostname!==location.hostname) u=new URL(u.pathname,location.origin);
+      return u.origin+u.pathname;
+    }catch(e){ return ''; }
+  }
+
+  function galeria(url){
+    if(!url) return Promise.resolve([]);
+    if(!cacheGal[url]){
+      cacheGal[url]=fetch(url,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){
+        var d=new DOMParser().parseFromString(t,'text/html');
+        var as=d.querySelectorAll('a[href]'),out=[],vistos={};
+        for(var i=0;i<as.length;i++){
+          var h=as[i].getAttribute('href')||'';
+          if(!/\/products\/[^?#]+\.(webp|jpe?g|png)(\?.*)?$/i.test(h)) continue;
+          var k=chave(h);
+          if(vistos[k]) continue;
+          vistos[k]=1;
+          out.push(abs(h));
+        }
+        return out;
+      }).catch(function(){ return []; });
+    }
+    return cacheGal[url];
+  }
+
+  function segunda(vars,v,gal){
+    var n=gal.length;
+    if(!n) return '';
+    var minha=chave(v.image_url),outras={};
+    vars.forEach(function(x){ if(x!==v&&x.image_url) outras[chave(x.image_url)]=1; });
+    var i0=-1;
+    for(var i=0;i<n;i++){ if(chave(gal[i])===minha){ i0=i; break; } }
+    for(var s=1;s<=n;s++){
+      var g=gal[(i0+s)%n],k=chave(g);
+      if(k!==minha&&!outras[k]) return g;
+    }
+    return '';
+  }
+
+  function aplicar(card,main,sec){
+    var f=card.querySelector('img.item-image-featured');
+    if(f){
+      f.removeAttribute('srcset');
+      f.removeAttribute('data-srcset');
+      f.removeAttribute('sizes');
+      f.src=tam(main,640);
+    }
+    var h=card.querySelector('.sg-hover-img');
+    if(h) h.style.backgroundImage='url("'+tam(sec||main,640)+'")';
+    var sw=card.querySelector('.sg-swipe');
+    if(sw){
+      var im=sw.querySelectorAll('img');
+      if(im[0]) im[0].src=tam(main,480);
+      if(im[1]){ im[1].removeAttribute('loading'); im[1].src=tam(sec||main,480); }
+      sw.scrollLeft=0;
+    }
+  }
+
+  function trocar(b){
+    var card=b.closest('.js-item-product');
+    if(!card) return;
+    var vid=b.getAttribute('data-variation-id')||'0';
+    var opt=b.getAttribute('data-option');
+    var todos=card.querySelectorAll('.item-colors .js-color-variant');
+    for(var i=0;i<todos.length;i++) todos[i].classList.remove('sg-cor-on');
+    b.classList.add('sg-cor-on');
+
+    var vars=variantes(card),v=null;
+    for(var j=0;j<vars.length;j++){
+      if(String(vars[j]['option'+vid])===opt&&vars[j].image_url){ v=vars[j]; break; }
+    }
+    if(!v) return;
+    var main=abs(v.image_url);
+    card.__sgTok=(card.__sgTok||0)+1;
+    var tok=card.__sgTok;
+    aplicar(card,main,'');
+    galeria(urlProduto(card)).then(function(gal){
+      if(card.__sgTok!==tok) return;
+      aplicar(card,main,segunda(vars,v,gal));
+    });
+  }
+
+  function aoClicar(e){
+    var b=e.target&&e.target.closest?e.target.closest('.js-item-product .js-color-variant'):null;
+    if(!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    trocar(b);
+  }
+  document.addEventListener('click',aoClicar,true);
+
+  function aquecer(e){
+    var b=e.target&&e.target.closest?e.target.closest('.js-item-product .item-colors'):null;
+    if(!b) return;
+    var card=b.closest('.js-item-product');
+    if(card&&!card.__sgAq){ card.__sgAq=1; galeria(urlProduto(card)); }
+  }
+  document.addEventListener('mouseover',aquecer,true);
+  document.addEventListener('touchstart',aquecer,{capture:true,passive:true});
+
+  function marcar(){
+    var cs=document.querySelectorAll('.js-item-product .item-colors');
+    for(var i=0;i<cs.length;i++){
+      if(cs[i].querySelector('.sg-cor-on')) continue;
+      var b=cs[i].querySelector('.js-color-variant');
+      if(b) b.classList.add('sg-cor-on');
+    }
+  }
+  marcar();
+  [600,1500,3000,6000].forEach(function(t){ setTimeout(marcar,t); });
+  try{
+    var r=null;
+    new MutationObserver(function(){
+      if(r) return;
+      r=setTimeout(function(){ r=null; marcar(); },250);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+})();
