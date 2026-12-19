@@ -737,7 +737,7 @@
     if(!b) return;
     e.preventDefault();
     e.stopPropagation();
-    trocar(b);
+    e.stopImmediatePropagation();trocar(b);
   }
   document.addEventListener('click',aoClicar,true);
 
