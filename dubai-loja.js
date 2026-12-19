@@ -768,3 +768,56 @@
     }).observe(document.documentElement,{childList:true,subtree:true});
   }catch(e){}
 })();
+// COR INICIAL SELECIONADA (18/12/2026)
+(function(){
+  function chave(u){
+    return String(u||'').replace(/^https?:/,'')
+      .replace(/-\d+-\d+\.(webp|jpe?g|png)(\?.*)?$/i,'')
+      .replace(/\.(webp|jpe?g|png)(\?.*)?$/i,'');
+  }
+  function primeira(s){ return String(s||'').split(',')[0].trim().split(/\s+/)[0]; }
+  function atual(card){
+    var c=[],f=card.querySelector('img.item-image-featured');
+    if(f) c.push(f.getAttribute('src'),f.getAttribute('data-src'),primeira(f.getAttribute('srcset')),primeira(f.getAttribute('data-srcset')));
+    var s=card.querySelector('.sg-swipe img');
+    if(s) c.push(s.getAttribute('src'));
+    for(var i=0;i<c.length;i++){ if(c[i]&&c[i].indexOf('data:')!==0) return c[i]; }
+    return '';
+  }
+  function variantes(card){
+    var el=card.querySelector('[data-variants]');
+    try{ return JSON.parse(el.getAttribute('data-variants'))||[]; }catch(e){ return []; }
+  }
+  function marcar(){
+    var cards=document.querySelectorAll('.js-item-product');
+    for(var i=0;i<cards.length;i++){
+      var card=cards[i];
+      if(card.__sgIni||card.__sgTok) continue;
+      var bs=card.querySelectorAll('.item-colors .js-color-variant');
+      if(!bs.length) continue;
+      var k=chave(atual(card));
+      if(!k) continue;
+      var vars=variantes(card),alvo=null;
+      for(var j=0;j<vars.length&&!alvo;j++){
+        if(!vars[j].image_url||chave(vars[j].image_url)!==k) continue;
+        for(var m=0;m<bs.length;m++){
+          var vid=bs[m].getAttribute('data-variation-id')||'0';
+          if(String(vars[j]['option'+vid])===bs[m].getAttribute('data-option')){ alvo=bs[m]; break; }
+        }
+      }
+      if(!alvo) continue;
+      for(var n=0;n<bs.length;n++) bs[n].classList.remove('sg-cor-on');
+      alvo.classList.add('sg-cor-on');
+      card.__sgIni=1;
+    }
+  }
+  marcar();
+  [300,900,1800,3500,6000].forEach(function(t){ setTimeout(marcar,t); });
+  try{
+    var r=null;
+    new MutationObserver(function(){
+      if(r) return;
+      r=setTimeout(function(){ r=null; marcar(); },250);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+})();
