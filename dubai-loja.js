@@ -984,3 +984,135 @@
   window.addEventListener('load',hits);
   try{ document.fonts.ready.then(hits); }catch(e){}
 })();
+// POPUP, NEWSLETTER E BANNERS (19/12/2026)
+(function(){
+  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@HASH_IMAGENS/';
+  var HOME=location.pathname.replace(/\/+$/,'')==='';
+
+  function fonte(id,href){
+    if(document.getElementById(id)) return;
+    var l=document.createElement('link');
+    l.id=id;l.rel='stylesheet';l.href=href;
+    document.head.appendChild(l);
+  }
+  fonte('sg-f-eb','https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap');
+  fonte('sg-f-osw','https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap');
+
+  var NL='html body .sg-nl.sg-nl.sg-nl';
+  var css=[
+    /* popup */
+    'html body #sg-rp .rp-logo{font-size:42px!important;letter-spacing:.2em!important;margin:0 0 20px!important}',
+    'html body #sg-rp .rp-fine a{color:#2d190a!important;text-decoration:underline!important}',
+    'html body #sg-rp .rp-mono{display:block;width:110px;height:auto;margin:16px auto 0}',
+    '@media (max-width:767px){html body #sg-rp .rp-logo{font-size:32px!important;margin-bottom:14px!important}html body #sg-rp .rp-mono{width:84px;margin-top:12px}}',
+    /* newsletter com imagem de fundo */
+    NL+'{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:80vh!important;min-height:80svh!important;margin:0!important;padding:56px 20px!important;box-sizing:border-box!important;background-color:#2d190a!important;background-image:url('+BASE+'newsletter-desktop.jpg)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}',
+    'html body .sg-nl.sg-nl::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.38);pointer-events:none}',
+    'html body .sg-nl.sg-nl>*{position:relative;z-index:1;width:100%}',
+    NL+' h1,'+NL+' h2,'+NL+' h3,'+NL+' h4,'+NL+' .h2,'+NL+' .h3{font-family:"EB Garamond",Georgia,serif!important;font-weight:400!important;font-size:clamp(34px,4.2vw,58px)!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important;text-align:center!important;color:#fff!important;margin:0 0 16px!important}',
+    NL+' p,'+NL+' label{font-family:Jost,Arial,sans-serif!important;font-size:15px!important;line-height:1.5!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;text-align:center!important;color:#fff!important;max-width:680px;margin:0 auto 10px!important}',
+    NL+' form{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;gap:12px!important;max-width:660px!important;margin:22px auto 0!important}',
+    NL+' input{flex:1 1 280px!important;height:50px!important;box-sizing:border-box!important;padding:0 16px!important;background:transparent!important;background-color:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:0!important;font-family:Jost,Arial,sans-serif!important;font-size:15px!important}',
+    NL+' input::placeholder{color:rgba(255,255,255,.85)!important;opacity:1}',
+    NL+' [type=submit],'+NL+' button{height:50px!important;padding:0 36px!important;background:#fff!important;background-color:#fff!important;color:#2d190a!important;border:0!important;border-radius:0!important;font-family:Jost,Arial,sans-serif!important;font-size:13px!important;font-weight:500!important;letter-spacing:.14em!important;text-transform:uppercase!important}',
+    '@media (max-width:767px){'+NL+'{background-image:url('+BASE+'newsletter-mobile.jpg)!important;background-position:center 30%!important;padding:48px 18px!important}'+NL+' form{flex-direction:column!important}'+NL+' [type=submit],'+NL+' button{width:100%!important}}',
+    /* titulo dos destaques */
+    '.sg-tit-off{display:none!important}',
+    /* banners */
+    '.sg-bn-off{display:none!important}',
+    '#sg-bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:100%;margin:0;padding:0;background:#2d190a}',
+    '#sg-bn .sg-bn-i{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;margin:0;padding:0;text-decoration:none}',
+    '#sg-bn .sg-bn-i img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}',
+    '#sg-bn .sg-bn-i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}',
+    'html body #sg-bn .sg-bn-i span{position:absolute;left:0;right:0;bottom:6%;z-index:2;text-align:center;color:#fff!important;font-family:Oswald,"Arial Narrow",Arial,sans-serif!important;font-weight:500!important;font-size:clamp(22px,2.2vw,38px)!important;line-height:1.1;letter-spacing:.01em!important;text-transform:uppercase!important;text-shadow:0 2px 12px rgba(0,0,0,.35)}',
+    '@media (max-width:767px){#sg-bn{grid-template-columns:1fr}#sg-bn .sg-bn-i{aspect-ratio:2/1}#sg-bn .sg-bn-i img{object-position:center 30%}html body #sg-bn .sg-bn-i span{top:50%;bottom:auto;transform:translateY(-50%);font-size:26px!important}}'
+  ].join('');
+  var st=document.createElement('style');
+  st.textContent=css;
+  document.head.appendChild(st);
+
+  /* popup: texto da newsletter + monograma */
+  function popup(){
+    var f=document.querySelector('#sg-rp .rp-fine');
+    if(!f||f.__sgP) return;
+    f.__sgP=1;
+    f.innerHTML='Ao se inscrever em nossa newsletter, você concorda em receber as últimas coleções, eventos, promoções e campanhas da Dubai. Para mais informações, consulte nossa <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.';
+    var im=document.createElement('img');
+    im.className='rp-mono';im.alt='Dubai';im.src=BASE+'monograma.png';
+    f.parentNode.appendChild(im);
+  }
+
+  /* newsletter: marca a secao */
+  function nl(){
+    var ins=document.querySelectorAll('input[type="email"]');
+    for(var i=0;i<ins.length;i++){
+      var inp=ins[i];
+      if(inp.closest('#sg-rp,#sg-pop,header,#lv-d,.sg-janela,.modal')) continue;
+      var el=inp,top=null;
+      while(el&&el!==document.body){
+        if(/newsletter/i.test(String(el.className))) top=el;
+        el=el.parentElement;
+      }
+      if(top){ top.classList.add('sg-nl'); return; }
+    }
+  }
+
+  /* some o titulo "Oculos em destaque" na pagina inicial */
+  function titulo(){
+    if(!HOME) return;
+    var els=document.querySelectorAll('h1,h2,h3,h4,h5,.h1,.h2,.h3,.h4,.h5,[class*="titulo"],[class*="title"]');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.childElementCount===0&&/^\s*[óo]culos em destaque\s*$/i.test(e.textContent)&&!e.closest('header,nav,footer,#lv-d,#lv-h,.sg-janela')){
+        e.classList.add('sg-tit-off');
+      }
+    }
+  }
+
+  /* banners: so entram quando as 3 imagens existirem no GitHub */
+  var bn=0;
+  function montar(sec){
+    if(document.getElementById('sg-bn')) return;
+    var d=document.createElement('div');
+    d.id='sg-bn';
+    var it=[
+      ['Óculos femininos','/oculos-de-sol-feminino-1hlzw/','banner-feminino.jpg'],
+      ['Óculos masculinos','/oculos-de-sol-masculino-1b8be/','banner-masculino.jpg'],
+      ['Sport Vision','/sport-vision-h3hqp/','banner-esporte.jpg']
+    ];
+    d.innerHTML=it.map(function(x){
+      return '<a class="sg-bn-i" href="'+x[1]+'"><img src="'+BASE+x[2]+'" alt="'+x[0]+'" loading="lazy"><span>'+x[0]+'</span></a>';
+    }).join('');
+    sec.parentNode.insertBefore(d,sec);
+    sec.classList.add('sg-bn-off');
+    bn=2;
+  }
+  function banners(){
+    if(!HOME||bn) return;
+    var as=document.querySelectorAll('a[href*="oculos-de-sol-infantil"]'),velho=null;
+    for(var i=0;i<as.length;i++){
+      if(!as[i].closest('header,nav,footer,#lv-d,#lv-h,.sg-janela,.nav-desktop,.js-mobile-nav')){ velho=as[i]; break; }
+    }
+    if(!velho) return;
+    var sec=velho.closest('section')||velho.parentElement.parentElement;
+    bn=1;
+    var nomes=['banner-feminino.jpg','banner-masculino.jpg','banner-esporte.jpg'],ok=0,falhou=false;
+    nomes.forEach(function(n){
+      var im=new Image();
+      im.onload=function(){ ok++; if(ok===3&&!falhou) montar(sec); };
+      im.onerror=function(){ falhou=true; };
+      im.src=BASE+n;
+    });
+  }
+
+  function tudo(){ popup(); nl(); titulo(); banners(); }
+  tudo();
+  [400,1200,2500,5000,8000].forEach(function(t){ setTimeout(tudo,t); });
+  try{
+    var r=null;
+    new MutationObserver(function(){
+      if(r) return;
+      r=setTimeout(function(){ r=null; tudo(); },250);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+})();
