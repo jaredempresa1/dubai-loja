@@ -1466,55 +1466,6 @@
     window.addEventListener('resize',function(){ pos();vis(); });
   }
 
-  /* ---------- marcas paradas ---------- */
-  function urlImg(im){
-    var ss=im.getAttribute('data-srcset')||im.getAttribute('srcset')||'';
-    if(ss){
-      var best='',bw=0;
-      ss.split(',').forEach(function(p){
-        var a=p.trim().split(/\s+/),w=parseInt(a[1],10)||0;
-        if(a[0]&&a[0].indexOf('data:')!==0&&w<=640&&w>=bw){ best=a[0]; bw=w; }
-      });
-      if(best) return best;
-    }
-    var c=[im.getAttribute('data-src'),im.currentSrc,im.getAttribute('src')];
-    for(var i=0;i<c.length;i++){ if(c[i]&&c[i].indexOf('data:')!==0) return c[i]; }
-    return '';
-  }
-  var mg=0;
-  function marcas(){
-    if(!HOME||mg) return;
-    var sw=document.querySelector('.sg-marcas-swiper');
-    if(!sw){
-      var t=document.querySelector('a[title^="Marca "]');
-      if(t) sw=t.closest('.swiper,.swiper-container')||t.parentElement.parentElement;
-    }
-    if(!sw) return;
-    var as=sw.querySelectorAll('a[href]'),vis={},itens=[];
-    for(var i=0;i<as.length;i++){
-      var im=as[i].querySelector('img');
-      if(!im) continue;
-      var h=as[i].getAttribute('href'),u=urlImg(im);
-      if(!u||vis[h+'|'+u]) continue;
-      vis[h+'|'+u]=1;
-      itens.push({h:h,u:u,a:im.getAttribute('alt')||as[i].getAttribute('title')||''});
-    }
-    if(itens.length<2) return;
-    var sec=sw.closest('.sg-marcas-full')||sw.closest('section')||sw.parentElement.parentElement;
-    mg=1;
-    var w=document.createElement('div'),g=document.createElement('div');
-    w.id='sg-mc-w';g.id='sg-mc';
-    itens.forEach(function(it){
-      var a=document.createElement('a'),im=document.createElement('img');
-      a.className='sg-mc-i';a.href=it.h;a.setAttribute('aria-label',it.a);
-      im.src=it.u;im.alt=it.a;im.loading='lazy';
-      a.appendChild(im);g.appendChild(a);
-    });
-    w.appendChild(g);
-    sec.parentNode.insertBefore(w,sec);
-    sec.classList.add('sg-mc-off');
-  }
-
   /* ---------- galeria da pagina do produto por cor ---------- */
   function chave(u){
     return String(u||'').replace(/^https?:/,'')
