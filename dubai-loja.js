@@ -1039,7 +1039,7 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
     '#sg-bn .sg-bn-i img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}',
     '#sg-bn .sg-bn-i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}',
     'html body #sg-bn .sg-bn-i span{position:absolute;left:0;right:0;bottom:6%;z-index:2;text-align:center;color:#fff!important;font-family:Oswald,"Arial Narrow",Arial,sans-serif!important;font-weight:500!important;font-size:clamp(22px,2.2vw,38px)!important;line-height:1.1;letter-spacing:.01em!important;text-transform:uppercase!important;text-shadow:0 2px 12px rgba(0,0,0,.35)}',
-    '@media (max-width:767px){#sg-bn{grid-template-columns:1fr}#sg-bn .sg-bn-i{aspect-ratio:2/1}#sg-bn .sg-bn-i img{object-position:center 30%}html body #sg-bn .sg-bn-i span{top:50%;bottom:auto;transform:translateY(-50%);font-size:26px!important}}'
+    '@media (max-width:767px){#sg-bn{grid-template-columns:1fr}#sg-bn .sg-bn-i{aspect-ratio:2/1}#sg-bn .sg-bn-i img{object-position:center 30%}html body #sg-bn .sg-bn-i span{bottom:10%;font-size:24px!important}}'
   ].join('');
   var st=document.createElement('style');
   st.textContent=css;
@@ -1090,12 +1090,12 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
     var d=document.createElement('div');
     d.id='sg-bn';
     var it=[
-      ['Óculos femininos','/oculos-de-sol-feminino-1hlzw/','banner-feminino.jpg'],
-      ['Óculos masculinos','/oculos-de-sol-masculino-1b8be/','banner-masculino.jpg'],
-      ['Sport Vision','/sport-vision-h3hqp/','banner-esporte.jpg']
+      ['Para ela','/oculos-de-sol-feminino-1hlzw/','cat-ela-desktop.jpg'],
+      ['Para ele','/oculos-de-sol-masculino-1b8be/','cat-ele-desktop.jpg'],
+      ['Sport Vision','/sport-vision-h3hqp/','cat-sport-desktop.jpg']
     ];
     d.innerHTML=it.map(function(x){
-      return '<a class="sg-bn-i" href="'+x[1]+'"><img src="'+BASE+x[2]+'" alt="'+x[0]+'" loading="lazy"><span>'+x[0]+'</span></a>';
+      return '<a class="sg-bn-i" href="'+x[1]+'"><picture><source media="(max-width:767px)" srcset="'+BASE+x[2].replace('desktop','mobile')+'"><img src="'+BASE+x[2]+'" alt="'+x[0]+'" loading="lazy"></picture><span>'+x[0]+'</span></a>';
     }).join('');
     sec.parentNode.insertBefore(d,sec);
     sec.classList.add('sg-bn-off');
@@ -1110,7 +1110,7 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
     if(!velho) return;
     var sec=velho.closest('section')||velho.parentElement.parentElement;
     bn=1;
-    var nomes=['banner-feminino.jpg','banner-masculino.jpg','banner-esporte.jpg'],ok=0,falhou=false;
+    var nomes=['cat-ela-desktop.jpg','cat-ele-desktop.jpg','cat-sport-desktop.jpg'],ok=0,falhou=false;
     nomes.forEach(function(n){
       var im=new Image();
       im.onload=function(){ ok++; if(ok===3&&!falhou) montar(sec); };
@@ -1171,7 +1171,7 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
     '#sg-bn .sg-bn-i img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}',
     '#sg-bn .sg-bn-i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}',
     'html body #sg-bn .sg-bn-i span{position:absolute;left:0;right:0;bottom:6%;z-index:2;text-align:center;color:#fff!important;font-family:Oswald,"Arial Narrow",Arial,sans-serif!important;font-weight:500!important;font-size:clamp(22px,2.2vw,38px)!important;line-height:1.1;letter-spacing:.01em!important;text-transform:uppercase!important;text-shadow:0 2px 12px rgba(0,0,0,.35)}',
-    '@media (max-width:767px){#sg-bn{grid-template-columns:1fr}#sg-bn .sg-bn-i{aspect-ratio:2/1}#sg-bn .sg-bn-i img{object-position:center 30%}html body #sg-bn .sg-bn-i span{top:50%;bottom:auto;transform:translateY(-50%);font-size:26px!important}}'
+    '@media (max-width:767px){#sg-bn{grid-template-columns:1fr}#sg-bn .sg-bn-i{aspect-ratio:2/1}#sg-bn .sg-bn-i img{object-position:center 30%}html body #sg-bn .sg-bn-i span{bottom:10%;font-size:24px!important}}'
   ].join('');
   var st=document.createElement('style');
   st.textContent=css;
@@ -1222,12 +1222,12 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
     var d=document.createElement('div');
     d.id='sg-bn';
     var it=[
-      ['Óculos femininos','/oculos-de-sol-feminino-1hlzw/','banner-feminino.jpg'],
-      ['Óculos masculinos','/oculos-de-sol-masculino-1b8be/','banner-masculino.jpg'],
-      ['Sport Vision','/sport-vision-h3hqp/','banner-esporte.jpg']
+      ['Para ela','/oculos-de-sol-feminino-1hlzw/','cat-ela-desktop.jpg'],
+      ['Para ele','/oculos-de-sol-masculino-1b8be/','cat-ele-desktop.jpg'],
+      ['Sport Vision','/sport-vision-h3hqp/','cat-sport-desktop.jpg']
     ];
     d.innerHTML=it.map(function(x){
-      return '<a class="sg-bn-i" href="'+x[1]+'"><img src="'+BASE+x[2]+'" alt="'+x[0]+'" loading="lazy"><span>'+x[0]+'</span></a>';
+      return '<a class="sg-bn-i" href="'+x[1]+'"><picture><source media="(max-width:767px)" srcset="'+BASE+x[2].replace('desktop','mobile')+'"><img src="'+BASE+x[2]+'" alt="'+x[0]+'" loading="lazy"></picture><span>'+x[0]+'</span></a>';
     }).join('');
     sec.parentNode.insertBefore(d,sec);
     sec.classList.add('sg-bn-off');
@@ -1242,7 +1242,7 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
     if(!velho) return;
     var sec=velho.closest('section')||velho.parentElement.parentElement;
     bn=1;
-    var nomes=['banner-feminino.jpg','banner-masculino.jpg','banner-esporte.jpg'],ok=0,falhou=false;
+    var nomes=['cat-ela-desktop.jpg','cat-ele-desktop.jpg','cat-sport-desktop.jpg'],ok=0,falhou=false;
     nomes.forEach(function(n){
       var im=new Image();
       im.onload=function(){ ok++; if(ok===3&&!falhou) montar(sec); };
