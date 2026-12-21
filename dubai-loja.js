@@ -1092,7 +1092,7 @@
     if(!HOME||bn) return;
     var as=document.querySelectorAll('a[href*="oculos-de-sol-infantil"]'),velho=null;
     for(var i=0;i<as.length;i++){
-      if(!as[i].closest('header,nav,footer,#lv-d,#lv-h,.sg-janela,.nav-desktop,.js-mobile-nav')){ velho=as[i]; break; }
+      if(!as[i].closest('header,nav,footer,#lv-d,#lv-h,.sg-janela,.nav-desktop,.js-mobile-nav')&&as[i].closest('section')){ velho=as[i]; break; }
     }
     if(!velho) return;
     var sec=velho.closest('section')||velho.parentElement.parentElement;
@@ -1224,7 +1224,7 @@
     if(!HOME||bn) return;
     var as=document.querySelectorAll('a[href*="oculos-de-sol-infantil"]'),velho=null;
     for(var i=0;i<as.length;i++){
-      if(!as[i].closest('header,nav,footer,#lv-d,#lv-h,.sg-janela,.nav-desktop,.js-mobile-nav')){ velho=as[i]; break; }
+      if(!as[i].closest('header,nav,footer,#lv-d,#lv-h,.sg-janela,.nav-desktop,.js-mobile-nav')&&as[i].closest('section')){ velho=as[i]; break; }
     }
     if(!velho) return;
     var sec=velho.closest('section')||velho.parentElement.parentElement;
