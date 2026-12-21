@@ -1522,3 +1522,47 @@
     }).observe(document.documentElement,{childList:true,subtree:true});
   }catch(e){}
 })();
+// MARCAS + BEST SELLERS (21/12/2026)
+function marcas(){
+  try{
+    if(location.pathname.replace(/\/+$/,'')!==''||document.getElementById('sg-mc-w')) return;
+    var sec=document.querySelector('section.section-brands-home');
+    if(!sec) return;
+    var vistos={},w=document.createElement('div'),g=document.createElement('div');
+    w.id='sg-mc-w';g.id='sg-mc';
+    [].forEach.call(sec.querySelectorAll('img'),function(im){
+      var set=im.getAttribute('data-srcset');
+      var u=set?set.split(',')[0].trim().split(/\s+/)[0]:(im.getAttribute('data-src')||im.getAttribute('src'));
+      if(!u||/empty-placeholder|^data:/.test(u)||vistos[u]) return;
+      vistos[u]=1;
+      var a=document.createElement('a'),link=im.closest('a'),n=document.createElement('img');
+      a.className='sg-mc-i';
+      if(link&&link.getAttribute('href')) a.href=link.getAttribute('href');
+      n.src=u;n.alt=im.getAttribute('alt')||'Marca';
+      a.appendChild(n);g.appendChild(a);
+    });
+    if(g.children.length<2) return;
+    w.appendChild(g);
+    sec.parentNode.insertBefore(w,sec);
+    sec.classList.add('sg-mc-off');
+  }catch(e){console.log(e)}
+}
+(function(){
+  if(location.pathname.replace(/\/+$/,'')!=='') return;
+  var card='html body #sg-feat.sg-row.sg-row>.sg-col.sg-col.sg-col';
+  var st=document.createElement('style');
+  st.textContent='html body #sg-feat-w .sg-best{font-family:Tinos,"Times New Roman",serif!important;font-size:24px!important;line-height:1.2!important;text-align:center!important;color:#1a1a1a!important;padding:14px 0 12px!important}'
+    +card+'{flex:0 0 calc((100% - 4px)/4.2)!important;width:calc((100% - 4px)/4.2)!important}'
+    +'@media (max-width:767px){html body #sg-feat-w .sg-best{font-size:19px!important;padding:10px 0!important}'
+    +card+'{flex:0 0 calc((100% - 2px)/2.15)!important;width:calc((100% - 2px)/2.15)!important}}';
+  document.head.appendChild(st);
+  function titulo(){
+    var w=document.getElementById('sg-feat-w');
+    if(!w||w.querySelector('.sg-best')) return;
+    var t=document.createElement('div');
+    t.className='sg-best';t.textContent='Best sellers';
+    w.insertBefore(t,w.firstChild);
+    window.dispatchEvent(new Event('resize'));
+  }
+  [0,500,1500,3000,6000,12000].forEach(function(ms){setTimeout(titulo,ms)});
+})();
