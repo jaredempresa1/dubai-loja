@@ -1000,7 +1000,7 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
 })();
 // POPUP, NEWSLETTER E BANNERS (19/12/2026)
 (function(){
-  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@1a9d2f20a28ed9636ae98e2c3e183a1f6c6785d7/';
+  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@e851cc28cc1518cf6e25b901306374b71557c8c6/';
   var HOME=location.pathname.replace(/\/+$/,'')==='';
 
   function fonte(id,href){
@@ -1132,7 +1132,7 @@ function B(){var b=Q('.sg-barra-of')[0],n=Q('.sg-banner-cat')[0];M.matches&&b&&n
 })();
 // POPUP, NEWSLETTER E BANNERS (19/12/2026)
 (function(){
-  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@1a9d2f20a28ed9636ae98e2c3e183a1f6c6785d7/';
+  var BASE='https://cdn.jsdelivr.net/gh/jaredempresa1/dubai-loja@e851cc28cc1518cf6e25b901306374b71557c8c6/';
   var HOME=location.pathname.replace(/\/+$/,'')==='';
 
   function fonte(id,href){
