@@ -1657,3 +1657,90 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
 })();
+// SUGESTOES NO DESKTOP: fileira de 4 com setas (22/12/2026)
+(function(){
+  var S='html body #related-products.sg-sugd';
+  var css=[
+    '@media (min-width:768px){',
+    S+' .container{max-width:none!important;width:100%!important;margin:0!important;padding-left:0!important;padding-right:0!important}',
+    S+' .products-section-container{max-width:none!important;margin:0!important;padding:0!important}',
+    S+' .sg-sugd-c{position:relative!important;overflow:hidden!important;width:100%!important}',
+    S+' .swiper-wrapper{display:flex!important;flex-wrap:nowrap!important;transform:none!important;width:100%!important;height:auto!important;gap:1px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;scrollbar-width:none;box-sizing:border-box!important}',
+    S+' .swiper-wrapper::-webkit-scrollbar{display:none}',
+    S+' .swiper-slide{flex:0 0 calc((100% - 3px)/4)!important;width:calc((100% - 3px)/4)!important;max-width:none!important;margin:0!important;height:auto!important;scroll-snap-align:start}',
+    S+' .swiper-slide-duplicate{display:none!important}',
+    '.sg-sd-arr{position:absolute;z-index:8;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:0;background:rgba(140,140,140,.78);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}',
+    '.sg-sd-n{right:10px}.sg-sd-p{left:10px}',
+    '}'
+  ].join('');
+  var st=document.createElement('style');
+  st.textContent=css;
+  document.head.appendChild(st);
+
+  var SV_N='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>';
+  var SV_P='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
+  function btn(cls,svg,rot){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='sg-sd-arr '+cls;
+    b.setAttribute('aria-label',rot);
+    b.innerHTML=svg;
+    return b;
+  }
+
+  function montar(){
+    if(window.innerWidth<768) return;
+    var sec=document.getElementById('related-products');
+    if(!sec||sec.__sgD) return;
+    var s=sec.querySelector('.swiper-container,.swiper');
+    var w=s&&s.querySelector('.swiper-wrapper');
+    if(!s||!w||!s.querySelector('.js-item-product')) return;
+    sec.__sgD=1;
+    try{ if(s.swiper) s.swiper.destroy(true,true); }catch(e){}
+    sec.classList.add('sg-sugd');
+    s.classList.add('sg-sugd-c');
+
+    /* esconde as setas antigas do tema (as que ficam fora do carrossel) */
+    var ar=sec.querySelectorAll('[class*="swiper-button"],[class*="-prev"],[class*="-next"],[class*="_prev"],[class*="_next"]');
+    for(var i=0;i<ar.length;i++){
+      var a=ar[i];
+      if(s.contains(a)) continue;
+      var p0=a.parentNode;
+      var alvo=(p0&&p0!==sec&&!p0.contains(s)&&!p0.querySelector('.js-item-product'))?p0:a;
+      alvo.style.setProperty('display','none','important');
+    }
+
+    var p=btn('sg-sd-p',SV_P,'Anterior'),n=btn('sg-sd-n',SV_N,'Próximo');
+    s.appendChild(p);
+    s.appendChild(n);
+    function pos(){
+      var t=s.querySelector('.js-item-image-padding');
+      if(!t) return;
+      var r=t.getBoundingClientRect(),c=s.getBoundingClientRect();
+      var top=Math.round(r.top-c.top+r.height/2-15)+'px';
+      n.style.top=top;
+      p.style.top=top;
+    }
+    function vis(){
+      var m=w.scrollWidth-w.clientWidth;
+      p.style.display=w.scrollLeft>6?'flex':'none';
+      n.style.display=(m-w.scrollLeft>6)?'flex':'none';
+    }
+    n.onclick=function(){ w.scrollBy({left:w.clientWidth,behavior:'smooth'}); };
+    p.onclick=function(){ w.scrollBy({left:-w.clientWidth,behavior:'smooth'}); };
+    w.addEventListener('scroll',vis,{passive:true});
+    pos();vis();
+    [400,1200,2500,5000].forEach(function(t){ setTimeout(function(){ pos();vis(); },t); });
+    window.addEventListener('resize',function(){ pos();vis(); });
+  }
+
+  montar();
+  [400,1200,2500,5000,8000].forEach(function(t){ setTimeout(montar,t); });
+  try{
+    var r=null;
+    new MutationObserver(function(){
+      if(r) return;
+      r=setTimeout(function(){ r=null; montar(); },250);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+})();
