@@ -1541,7 +1541,7 @@
   var URL_CAT='/sport-vision-h3hqp/';
   var C='html body #sg-sv';
   var st=document.createElement('style');
-  st.textContent=C+'{background:#fff;padding:28px 0 24px;text-align:center;overflow:hidden;font-family:Jost,Arial,sans-serif;color:#1a1a1a}'
+  st.textContent=C+'{display:block;width:100%;box-sizing:border-box;background:#fff;padding:28px 0 24px;text-align:center;overflow:hidden;font-family:Jost,Arial,sans-serif;color:#1a1a1a}'
     +C+' .t{font-family:Jost,Arial,sans-serif!important;font-size:28px!important;font-weight:800!important;text-align:center!important;text-transform:uppercase!important;margin:0 0 14px!important;color:#1a1a1a!important}'
     +C+' .b{display:inline-block;background:#2d190a!important;color:#fff!important;border:0;border-radius:999px;padding:12px 28px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important}'
     +C+' .palco{position:relative;height:280px;margin:8px 0;touch-action:pan-y;cursor:grab;user-select:none}'
@@ -1624,8 +1624,11 @@
       var feat=document.getElementById('sg-feat-w');
       if(trocou||!feat) return;
       trocou=true;
-      feat.parentNode.insertBefore(sv,feat);   /* Sport Vision sobe */
+      var sec=feat.closest('section');
+      if(!sec||sec===ref) return;
+      sec.parentNode.insertBefore(sv,sec);     /* Sport Vision sobe, fora da linha de produtos */
       ref.parentNode.insertBefore(feat,ref);   /* Best sellers desce */
+      sec.style.setProperty('display','none','important'); /* secao antiga ficou vazia */
       window.dispatchEvent(new Event('resize'));
     }
     [0,500,1500,3000,6000,12000].forEach(function(ms){setTimeout(trocarLugar,ms)});
