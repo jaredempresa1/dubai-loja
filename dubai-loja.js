@@ -1443,14 +1443,14 @@
     var card='html body #sg-feat.sg-row.sg-row>.sg-col.sg-col.sg-col';
     st.textContent='html body #sg-feat-w .sg-best{font-family:Tinos,"Times New Roman",serif!important;font-size:24px!important;line-height:1.2!important;text-align:center!important;color:#1a1a1a!important;padding:14px 0 12px!important}'
       +card+'{flex:0 0 calc((100% - 4px)/4.2)!important;width:calc((100% - 4px)/4.2)!important}'
-      +'html body #sg-feat-w button.sg-bs{display:flex!important;position:absolute!important;z-index:20!important;width:30px!important;height:30px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:rgba(140,140,140,.85)!important;color:#fff!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}'
+      +'html body #sg-feat-w button.sg-bs{display:flex!important;position:absolute!important;z-index:20!important;width:40px!important;height:112px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#1f1f23!important;color:#fff!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}'
       +'html body #sg-feat-w button.sg-bs svg{display:block!important;width:14px!important;height:14px!important}'
-      +'@media (max-width:767px){html body #sg-feat-w .sg-best{font-size:19px!important;padding:10px 0!important}'+card+'{flex:0 0 calc((100% - 2px)/2.15)!important;width:calc((100% - 2px)/2.15)!important}}';
+      +'@media (max-width:767px){html body #sg-feat-w button.sg-bs{width:32px!important;height:88px!important}html body #sg-feat-w .sg-best{font-size:19px!important;padding:10px 0!important}'+card+'{flex:0 0 calc((100% - 2px)/2.15)!important;width:calc((100% - 2px)/2.15)!important}}';
     document.head.appendChild(st);
     function seta(lado,d,dir){
       var b=document.createElement('button');
       b.type='button';b.className='sg-bs';b.setAttribute('aria-label',dir>0?'Próximo':'Anterior');
-      b.style[lado]='10px';
+      b.style[lado]='0';
       b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
       b.onclick=function(){
         var m=g.scrollWidth-g.clientWidth;
@@ -1466,7 +1466,7 @@
       if(!q) return;
       var r=q.getBoundingClientRect(),c=w.getBoundingClientRect();
       if(!r.height) return;
-      var y=Math.round(r.top-c.top+r.height*0.66-15)+'px'; /* altura dos oculos */
+      var y=Math.round(r.top-c.top+r.height*0.66-p.offsetHeight/2)+'px'; /* altura dos oculos */
       p.style.top=y;n.style.top=y;
     }
     pos();
@@ -1617,8 +1617,8 @@
     window.addEventListener('resize',function(){ir(cur)});
   }
 
-  function iniciar(){
-    fetch(URL_CAT,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){
+  function ler(url){
+    return fetch(url,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){
       var doc=new DOMParser().parseFromString(t,'text/html'),lista=[],visto={};
       [].forEach.call(doc.querySelectorAll('.js-item-product'),function(c){
         var nm=c.querySelector('.item-name'),a=c.querySelector('a[href*="/produtos/"]'),img=foto(c);
@@ -1628,8 +1628,14 @@
         visto[link]=1;
         lista.push({nome:nm.textContent.trim(),link:link,img:img});
       });
-      if(lista.length) montar(lista);
-    }).catch(function(e){console.log(e)});
+      return lista;
+    });
+  }
+  function iniciar(){
+    ler(URL_CAT).then(function(l){
+      /* enquanto a Sport Vision estiver vazia, usa os destaques */
+      return l.length?l:ler('/oculos-em-destaque-1xj23/');
+    }).then(function(l){ if(l.length) montar(l); }).catch(function(e){console.log(e)});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
 })();
