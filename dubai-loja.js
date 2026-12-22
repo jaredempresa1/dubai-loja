@@ -1744,3 +1744,73 @@
     }).observe(document.documentElement,{childList:true,subtree:true});
   }catch(e){}
 })();
+// PARCELAMENTO NA ABA DO PRODUTO (22/12/2026)
+(function(){
+  if(location.pathname.indexOf('/produtos/')<0) return;
+  var RE=/Parcelamento em at[eé]\s*\d+\s*x\s*sem juros no cart[aã]o\s*\([^)]*\)\.?/i;
+  function brl(v){
+    var p=Number(v).toFixed(2).split('.');
+    return 'R$ '+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+p[1];
+  }
+  function dados(){
+    var cs=document.querySelectorAll('.js-product-container'),c=null;
+    for(var i=0;i<cs.length;i++){ if(!cs[i].closest('.js-item-product')){ c=cs[i]; break; } }
+    if(!c) return null;
+    var el=c.hasAttribute('data-variants')?c:c.querySelector('[data-variants]');
+    if(!el) return null;
+    var vars=[];
+    try{ vars=JSON.parse(el.getAttribute('data-variants'))||[]; }catch(e){ return null; }
+    var v=vars[0],sel=c.querySelector('.js-insta-variant.selected[data-option]');
+    if(sel){
+      var opt=sel.getAttribute('data-option'),key='option'+(sel.getAttribute('data-variation-id')||'0');
+      for(var j=0;j<vars.length;j++){ if(String(vars[j][key])===opt){ v=vars[j]; break; } }
+    }
+    if(!v||!v.installments_data) return null;
+    var d=v.installments_data;
+    if(typeof d==='string'){ try{ d=JSON.parse(d); }catch(e){ return null; } }
+    return d['Nuvem Pago']||d[Object.keys(d)[0]]||null;
+  }
+  function frase(g){
+    var semMax=0,max=0;
+    Object.keys(g).forEach(function(k){
+      var n=parseInt(k,10);
+      if(!n||!g[k]) return;
+      if(n>max) max=n;
+      if(g[k].without_interests&&n>semMax) semMax=n;
+    });
+    if(!max) return '';
+    if(!semMax) return 'Parcelamento em até '+max+'x no cartão ('+max+'x de '+brl(g[max].installment_value)+').';
+    var s='Parcelamento em até '+semMax+'x sem juros no cartão ('+semMax+'x de '+brl(g[semMax].installment_value)+')';
+    if(max>semMax) s+=', ou em até '+max+'x com juros ('+max+'x de '+brl(g[max].installment_value)+')';
+    return s+'.';
+  }
+  function aplicar(){
+    var g=dados();
+    if(!g) return;
+    var f=frase(g);
+    if(!f) return;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){
+      if(n.__sgGen){
+        if(n.__sgGen!==f){ n.nodeValue=n.nodeValue.replace(n.__sgGen,f); n.__sgGen=f; }
+        continue;
+      }
+      if(RE.test(n.nodeValue)&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('script,style,noscript,.js-item-product'))){
+        n.nodeValue=n.nodeValue.replace(RE,f);
+        n.__sgGen=f;
+      }
+    }
+  }
+  aplicar();
+  [400,1200,2500,5000].forEach(function(t){ setTimeout(aplicar,t); });
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('.js-insta-variant')) setTimeout(aplicar,150);
+  },true);
+  try{
+    var r=null;
+    new MutationObserver(function(){
+      if(r) return;
+      r=setTimeout(function(){ r=null; aplicar(); },300);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+})();
