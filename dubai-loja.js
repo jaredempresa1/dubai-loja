@@ -1441,11 +1441,11 @@
     w.appendChild(t);w.appendChild(g);
     var st=document.createElement('style');
     var card='html body #sg-feat.sg-row.sg-row>.sg-col.sg-col.sg-col';
-    st.textContent='html body #sg-feat-w .sg-best{font-family:Tinos,"Times New Roman",serif!important;font-size:24px!important;line-height:1.2!important;text-align:center!important;color:#1a1a1a!important;padding:14px 0 12px!important}'
+    st.textContent='html body #sg-feat-w .sg-best{font-family:Jost,Arial,sans-serif!important;font-size:28px!important;font-weight:800!important;text-transform:uppercase!important;text-align:center!important;color:#1a1a1a!important;padding:28px 0 14px!important}'
       +card+'{flex:0 0 calc((100% - 4px)/4.2)!important;width:calc((100% - 4px)/4.2)!important}'
-      +'html body #sg-feat-w button.sg-bs{display:flex!important;position:absolute!important;z-index:20!important;width:40px!important;height:112px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#1f1f23!important;color:#fff!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}'
+      +'html body #sg-feat-w button.sg-bs{display:flex!important;position:absolute!important;z-index:20!important;width:30px!important;height:30px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:rgba(140,140,140,.85)!important;color:#fff!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}'
       +'html body #sg-feat-w button.sg-bs svg{display:block!important;width:14px!important;height:14px!important}'
-      +'@media (max-width:767px){html body #sg-feat-w button.sg-bs{width:32px!important;height:88px!important}html body #sg-feat-w .sg-best{font-size:19px!important;padding:10px 0!important}'+card+'{flex:0 0 calc((100% - 2px)/2.15)!important;width:calc((100% - 2px)/2.15)!important}}';
+      +'@media (max-width:767px){html body #sg-feat-w .sg-best{font-size:18px!important;padding:20px 0 10px!important}'+card+'{flex:0 0 calc((100% - 2px)/2.15)!important;width:calc((100% - 2px)/2.15)!important}}';
     document.head.appendChild(st);
     function seta(lado,d,dir){
       var b=document.createElement('button');
@@ -1466,7 +1466,12 @@
       if(!q) return;
       var r=q.getBoundingClientRect(),c=w.getBoundingClientRect();
       if(!r.height) return;
-      var y=Math.round(r.top-c.top+r.height*0.66-p.offsetHeight/2)+'px'; /* altura dos oculos */
+      var y=Math.round(r.top-c.top+r.height*0.5-15)+'px'; /* meio do quadro, acima dos oculos */
+      var W=document.documentElement.clientWidth;
+      function fixa(b,k,v){b.style.setProperty(k,v,'important')}
+      fixa(p,'right','auto');fixa(n,'left','auto');fixa(p,'left','0px');fixa(n,'right','0px');
+      fixa(p,'left',(-p.getBoundingClientRect().left)+'px');
+      fixa(n,'right',(n.getBoundingClientRect().right-W)+'px');
       p.style.top=y;n.style.top=y;
     }
     pos();
@@ -1614,6 +1619,16 @@
     window.addEventListener('pointercancel',function(){x0=null});
     ref.parentNode.insertBefore(sv,ref);
     ir(0);
+    var trocou=false;
+    function trocarLugar(){
+      var feat=document.getElementById('sg-feat-w');
+      if(trocou||!feat) return;
+      trocou=true;
+      feat.parentNode.insertBefore(sv,feat);   /* Sport Vision sobe */
+      ref.parentNode.insertBefore(feat,ref);   /* Best sellers desce */
+      window.dispatchEvent(new Event('resize'));
+    }
+    [0,500,1500,3000,6000,12000].forEach(function(ms){setTimeout(trocarLugar,ms)});
     window.addEventListener('resize',function(){ir(cur)});
   }
 
